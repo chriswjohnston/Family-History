@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="100%" role="img" aria-labelledby="rt-title rt-desc" style="max-width:1200px;height:auto;display:block">
+<title id="rt-title">Where Robert Johnston lived, c. 1856–1931</title>
+<desc id="rt-desc">A horizontal bar from Robert’s birth around 1856 to his death between 1921 and 1931, coloured by where he lived: birthplace uncertain to 1870; in Canada, place unknown, 1870–1883; the Nipissing–Himsworth area 1883–1895; three Himsworth farms (Lot 20, 1895–1901; Lot 21, 1901–1903; Lot 26, 1903–1915); Mooers, New York, 1915–1918; and Perry Township from 1918. Hatched sections mark places that are uncertain or known only from a later statement.</desc>
+<defs>
+<pattern id="hatch-grey" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#9a9a9a" fill-opacity="0.28"/><rect width="4" height="9" fill="#9a9a9a" fill-opacity="0.85"/></pattern>
+<pattern id="hatch-lav" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#9b7cc4" fill-opacity="0.28"/><rect width="4" height="9" fill="#9b7cc4" fill-opacity="0.85"/></pattern>
+<pattern id="hatch-amb" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#c79a3a" fill-opacity="0.28"/><rect width="4" height="9" fill="#c79a3a" fill-opacity="0.85"/></pattern>
+<pattern id="hatch-org" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#e8743a" fill-opacity="0.28"/><rect width="4" height="9" fill="#e8743a" fill-opacity="0.85"/></pattern>
+<pattern id="hatch-blu" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#2f62a8" fill-opacity="0.28"/><rect width="4" height="9" fill="#2f62a8" fill-opacity="0.85"/></pattern>
+<pattern id="hatch-key" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#7d8a7a" fill-opacity="0.28"/><rect width="4" height="9" fill="#7d8a7a" fill-opacity="0.85"/></pattern>
+<linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0.55"/></linearGradient>
+</defs>
+<rect width="1200" height="420" rx="10" fill="#fffdf7"/>
+<text x="70" y="44" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="#27382e">Where Robert Johnston lived</text>
+<text x="70" y="70" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" fill="#5f6a5d">Each place has its own colour. Hatching marks a place that is uncertain or known only from a later statement.</text>
+<line x1="149.0" y1="184" x2="149.0" y2="252" stroke="#c9c6b8" stroke-width="1"/>
+<text x="149.0" y="270" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#5f6a5d">1860</text>
+<line x1="280.7" y1="184" x2="280.7" y2="252" stroke="#c9c6b8" stroke-width="1"/>
+<text x="280.7" y="270" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#5f6a5d">1870</text>
+<line x1="412.4" y1="184" x2="412.4" y2="252" stroke="#c9c6b8" stroke-width="1"/>
+<text x="412.4" y="270" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#5f6a5d">1880</text>
+<line x1="544.1" y1="184" x2="544.1" y2="252" stroke="#c9c6b8" stroke-width="1"/>
+<text x="544.1" y="270" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#5f6a5d">1890</text>
+<line x1="675.9" y1="184" x2="675.9" y2="252" stroke="#c9c6b8" stroke-width="1"/>
+<text x="675.9" y="270" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#5f6a5d">1900</text>
+<line x1="807.6" y1="184" x2="807.6" y2="252" stroke="#c9c6b8" stroke-width="1"/>
+<text x="807.6" y="270" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#5f6a5d">1910</text>
+<line x1="939.3" y1="184" x2="939.3" y2="252" stroke="#c9c6b8" stroke-width="1"/>
+<text x="939.3" y="270" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#5f6a5d">1920</text>
+<line x1="1071.0" y1="184" x2="1071.0" y2="252" stroke="#c9c6b8" stroke-width="1"/>
+<text x="1071.0" y="270" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#5f6a5d">1930</text>
+<path d="M620.5 146 V138 H877.4 V146" fill="none" stroke="#5f6a5d" stroke-width="1.2"/>
+<text x="749.0" y="130" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#27382e">Himsworth Township: three farms</text>
+<g><title>c. 1856–1870 · Born c. 1856–57. Later censuses say USA; his 1883 marriage says Ontario.</title>
+<rect x="97.3" y="190" width="182.4" height="54" fill="url(#hatch-grey)" rx="4"/>
+<rect x="97.3" y="190" width="182.4" height="54" fill="none" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="5 3"/>
+</g>
+<g><title>1870–1883 · The 1921 census gives 1870 as his year of arrival in Canada. Where he lived is not known.</title>
+<rect x="281.7" y="190" width="169.2" height="54" fill="url(#hatch-lav)" rx="0"/>
+<rect x="281.7" y="190" width="169.2" height="54" fill="none" stroke="#9b7cc4" stroke-width="1.5" stroke-dasharray="5 3"/>
+</g>
+<g><title>1883–1895 · Married at Himsworth in 1883 while living in Nipissing; 1891 census in the Himsworth–Nipissing district. Farm not identified.</title>
+<rect x="453.0" y="190" width="166.6" height="54" fill="url(#hatch-amb)" rx="0"/>
+<rect x="453.0" y="190" width="166.6" height="54" fill="none" stroke="#c79a3a" stroke-width="1.5" stroke-dasharray="5 3"/>
+</g>
+<g><title>1895–1901 · Lot 20, Concession 11, Himsworth. Bought Oct. 1895, sold Mar. 1901.</title>
+<rect x="621.5" y="190" width="70.4" height="54" fill="#8cc49a" rx="0"/>
+</g>
+<g><title>1901–1903 · Lot 21, Concession 11, Himsworth. Bought back Aug. 1901, sold Mar. 1903.</title>
+<rect x="697.9" y="190" width="19.1" height="54" fill="#3f9463" rx="0"/>
+</g>
+<g><title>1903–1915 · Lot 26, Concession 10, Himsworth. Bought in Charlotte's name Mar. 1903, sold Apr. 1915.</title>
+<rect x="721.6" y="190" width="154.7" height="54" fill="#1f6b43" rx="0"/>
+</g>
+<g><title>1915–1918 · Mooers, New York. Charlotte's 1927 border record says the family lived in the US from Sept. 1915 to 5 March 1918; Wyatt's own memory of the move came down in the family.</title>
+<rect x="883.6" y="190" width="30.9" height="54" fill="url(#hatch-org)" rx="0"/>
+<rect x="883.6" y="190" width="30.9" height="54" fill="none" stroke="#e8743a" stroke-width="1.5" stroke-dasharray="5 3"/>
+</g>
+<g><title>1918–1921 · Lot 8, Concession 11, Perry Township (Emsdale). Bought July 1918; Robert is there in the 1921 census.</title>
+<rect x="920.5" y="190" width="37.5" height="54" fill="#2f62a8" rx="0"/>
+</g>
+<g><title>1921–1931 · Still Perry Township. Robert died between the 1921 census and the 1931 census, when Charlotte is listed as widowed.</title>
+<rect x="960.0" y="190" width="123.1" height="54" fill="url(#hatch-blu)" rx="4"/>
+<rect x="960.0" y="190" width="123.1" height="54" fill="none" stroke="#2f62a8" stroke-width="1.5" stroke-dasharray="5 3"/>
+<rect x="960.0" y="190" width="123.1" height="54" fill="url(#fade)"/>
+<text x="1103.1" y="226.0" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="#5f6a5d">?</text>
+</g>
+<line x1="188.5" y1="181" x2="188.5" y2="190" stroke="#9a9a9a" stroke-width="2"/>
+<text x="188.5" y="176" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#27382e">Birthplace uncertain</text>
+<line x1="366.3" y1="181" x2="366.3" y2="190" stroke="#9b7cc4" stroke-width="2"/>
+<text x="366.3" y="176" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#27382e">Canada, place unknown</text>
+<line x1="536.2" y1="181" x2="536.2" y2="190" stroke="#c79a3a" stroke-width="2"/>
+<text x="536.2" y="176" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#27382e">Nipissing–Himsworth</text>
+<line x1="656.8" y1="181" x2="656.8" y2="190" stroke="#8cc49a" stroke-width="2"/>
+<text x="656.8" y="176" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#27382e">Lot 20</text>
+<line x1="707.5" y1="181" x2="707.5" y2="190" stroke="#3f9463" stroke-width="2"/>
+<text x="707.5" y="176" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#27382e">Lot 21</text>
+<line x1="799.0" y1="181" x2="799.0" y2="190" stroke="#1f6b43" stroke-width="2"/>
+<text x="799.0" y="176" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#27382e">Lot 26</text>
+<line x1="899.1" y1="181" x2="899.1" y2="190" stroke="#e8743a" stroke-width="2"/>
+<text x="899.1" y="176" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#27382e">Mooers, NY</text>
+<line x1="1001.8" y1="181" x2="1001.8" y2="190" stroke="#2f62a8" stroke-width="2"/>
+<text x="1001.8" y="176" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#27382e">Perry Township</text>
+<g><title>1883: Marries Emma Whelan at Himsworth</title><circle cx="463.8" cy="217.0" r="10" fill="#fffdf7" stroke="#27382e" stroke-width="1.5"/>
+<text x="463.8" y="221.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#27382e">1</text></g>
+<g><title>1891: Census: Himsworth–Nipissing district</title><circle cx="561.3" cy="217.0" r="10" fill="#fffdf7" stroke="#27382e" stroke-width="1.5"/>
+<text x="561.3" y="221.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#27382e">2</text></g>
+<g><title>1900: Marries Charlotte Cary at Mooers, NY</title><circle cx="685.1" cy="217.0" r="10" fill="#fffdf7" stroke="#27382e" stroke-width="1.5"/>
+<text x="685.1" y="221.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#27382e">3</text></g>
+<g><title>1911: Census: Lot 26, Himsworth</title><circle cx="826.0" cy="217.0" r="10" fill="#fffdf7" stroke="#27382e" stroke-width="1.5"/>
+<text x="826.0" y="221.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#27382e">4</text></g>
+<g><title>1921: Census: Perry Township</title><circle cx="959.0" cy="217.0" r="10" fill="#fffdf7" stroke="#27382e" stroke-width="1.5"/>
+<text x="959.0" y="221.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#27382e">5</text></g>
+<g><title>1927: Named as husband on Charlotte’s border card</title><circle cx="1037.4" cy="217.0" r="10" fill="#fffdf7" stroke="#27382e" stroke-width="1.5"/>
+<text x="1037.4" y="221.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#27382e">6</text></g>
+<g><title>1931: Census: Charlotte listed as widowed</title><circle cx="1089.4" cy="217.0" r="10" fill="#fffdf7" stroke="#27382e" stroke-width="1.5"/>
+<text x="1089.4" y="221.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#27382e">7</text></g>
+<circle cx="79.0" cy="299.5" r="9" fill="#fffdf7" stroke="#27382e" stroke-width="1.2"/>
+<text x="79.0" y="304" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#27382e">1</text>
+<text x="96.0" y="304" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#27382e"><tspan font-weight="700">1883</tspan> Marries Emma Whelan at Himsworth</text>
+<circle cx="79.0" cy="323.5" r="9" fill="#fffdf7" stroke="#27382e" stroke-width="1.2"/>
+<text x="79.0" y="328" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#27382e">2</text>
+<text x="96.0" y="328" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#27382e"><tspan font-weight="700">1891</tspan> Census: Himsworth–Nipissing district</text>
+<circle cx="79.0" cy="347.5" r="9" fill="#fffdf7" stroke="#27382e" stroke-width="1.2"/>
+<text x="79.0" y="352" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#27382e">3</text>
+<text x="96.0" y="352" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#27382e"><tspan font-weight="700">1900</tspan> Marries Charlotte Cary at Mooers, NY</text>
+<circle cx="439.0" cy="299.5" r="9" fill="#fffdf7" stroke="#27382e" stroke-width="1.2"/>
+<text x="439.0" y="304" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#27382e">4</text>
+<text x="456.0" y="304" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#27382e"><tspan font-weight="700">1911</tspan> Census: Lot 26, Himsworth</text>
+<circle cx="439.0" cy="323.5" r="9" fill="#fffdf7" stroke="#27382e" stroke-width="1.2"/>
+<text x="439.0" y="328" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#27382e">5</text>
+<text x="456.0" y="328" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#27382e"><tspan font-weight="700">1921</tspan> Census: Perry Township</text>
+<circle cx="439.0" cy="347.5" r="9" fill="#fffdf7" stroke="#27382e" stroke-width="1.2"/>
+<text x="439.0" y="352" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#27382e">6</text>
+<text x="456.0" y="352" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#27382e"><tspan font-weight="700">1927</tspan> Named as husband on Charlotte’s border card</text>
+<circle cx="799.0" cy="299.5" r="9" fill="#fffdf7" stroke="#27382e" stroke-width="1.2"/>
+<text x="799.0" y="304" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#27382e">7</text>
+<text x="816.0" y="304" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#27382e"><tspan font-weight="700">1931</tspan> Census: Charlotte listed as widowed</text>
+<rect x="70" y="386" width="26" height="14" rx="2" fill="#7d8a7a"/>
+<text x="104" y="398" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#27382e">Documented by land, census or vital records</text>
+<rect x="400" y="386" width="26" height="14" rx="2" fill="url(#hatch-key)" stroke="#7d8a7a" stroke-dasharray="4 2"/>
+<text x="434" y="398" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#27382e">Uncertain, or reported in a later record</text>
+</svg>
