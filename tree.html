@@ -75,6 +75,8 @@ footer{padding:25px 16px;color:var(--muted);font-size:13px;max-width:1128px;marg
 .pbox.sel{box-shadow:0 0 0 2px var(--gold)}
 .pbox.known{background:var(--white);border-left-color:var(--green)}
 .pbox.family{background:var(--white);border-left-color:var(--blue)}
+.pbox.tree{background:var(--white);border-left-color:var(--purple)}
+.s-tree{background:var(--white);border-left:4px solid var(--purple)!important}
 .pbox.living{background:var(--shade);border-left-color:var(--muted)}
 .pbox.empty{background:transparent;border:1px dashed var(--line);color:var(--muted)}
 .pname{display:block;font-size:13.5px;line-height:1.2;font-weight:650}
@@ -131,6 +133,7 @@ footer{padding:25px 16px;color:var(--muted);font-size:13px;max-width:1128px;marg
     <span><span class="swatch s-pat"></span>Johnston paternal line</span>
     <span><span class="swatch s-known"></span>Identified</span>
     <span><span class="swatch s-family"></span>Family account only</span>
+    <span><span class="swatch s-tree"></span>Online tree only</span>
     <span><span class="swatch s-living"></span>Living, name withheld</span>
     <span><span class="swatch s-empty"></span>Not yet identified</span>
   </div>
@@ -191,6 +194,10 @@ const PEOPLE = {
   9:  {name:"Joan Ada Orton", years:"1921–2011", status:"confirmed", facts:[
         "Born 1921 at 30 Temple Fortune Hill, north London. Came to Canada in 1947.",
         "Her written recollections are one of the family’s main sources. <a href='index.html#joan'>Joan &amp; Wyatt</a>"]},
+  20: {name:"Edgar Humphries", years:"Deceased", status:"tree", facts:[
+        "Father of Rev. Ralph Humphries (place 10), according to the FamilySearch family tree (person PW6Y-42T). Not yet checked against an original record. <a href='records/tree_familysearch_edgar-humphries-hester-scot_family.jpg' target='_blank' rel='noopener'>FamilySearch screenshot</a>"]},
+  21: {name:"Hester Scot", years:"Deceased", status:"tree", facts:[
+        "Mother of Rev. Ralph Humphries (place 10) and wife of Edgar, according to the FamilySearch family tree (person P7LN-7ZN). No marriage event is recorded there. Not yet checked against an original record. <a href='records/tree_familysearch_edgar-humphries-hester-scot_family.jpg' target='_blank' rel='noopener'>FamilySearch screenshot</a>"]},
   12: {name:"Clifford Henry Hummel", status:"family", facts:[
         "Father of place 6, according to family information. Not yet confirmed by a record.",
         "Received land from Magdalena, widow of Casper Hummel, in 1951. That is a land transfer, not proof of a parent-child link. Family recollection mentions adoptions in the Hummel line. <a href='hummel.html'>Hummel notes</a>"]},
@@ -230,7 +237,7 @@ function label(n){
   const p = PEOPLE[n];
   if (!p) return {name:"Not yet identified", sub: (n%2 ? "Mother" : "Father") + " of " + Math.floor(n/2), cls:"empty"};
   if (p.living) return {name: ("Living " + (p.surname||"")).trim(), sub:"Name withheld", cls:"living"};
-  return {name:p.name, sub:p.years||"", cls: p.status === "confirmed" ? "known" : "family"};
+  return {name:p.name, sub:p.years||"", cls: p.status === "confirmed" ? "known" : p.status === "tree" ? "tree" : "family"};
 }
 
 const ped = document.getElementById("ped");
