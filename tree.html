@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Johnston Line</title>
+<meta name="description" content="Six generations of the Johnston family, from James and Ellen in Scotland to Jace, and the search for where in Scotland the family came from.">
+<style>
+:root{--ink:#27382e;--muted:#687366;--paper:#f5f2e9;--white:#fffdf7;--line:#d9d6c9;--green:#315443;--gold:#a16b32;--red:#9a3b2e;--blue:#2f5875;--purple:#6b4a7a;--shade:#eee7d7;--th:#e5eadf}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+header{background:var(--green);color:#fffdf5;padding:64px max(16px,calc((100vw - 1080px)/2)) 46px}
+header a{color:#fffdf5}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.16}
+h1{font-size:clamp(40px,7vw,72px);font-weight:400;margin:14px 0}
+header p{max-width:680px;color:#e4e9df;font-size:19px}
+.eyebrow{font-size:12px;letter-spacing:.19em;text-transform:uppercase;font-weight:700}
+nav{position:sticky;top:0;background:var(--white);border-bottom:1px solid var(--line);z-index:3;display:flex;gap:22px;overflow:auto;padding:14px max(16px,calc((100vw - 1080px)/2));white-space:nowrap}
+a{color:var(--green)}nav a{text-decoration:none;font-size:14px;font-weight:650}
+main{max-width:1128px;margin:auto;padding:24px 16px 64px}
+section{padding:38px 0;border-bottom:1px solid var(--line);scroll-margin-top:60px}
+h2{font-size:36px;font-weight:400;margin:0 0 18px}h3{font-size:22px;margin:0 0 8px}
+p{margin:8px 0 14px}
+.lede{font-size:18px;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:7px;padding:20px}
+.muted{color:var(--muted)}
+.tag{display:inline-block;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.07em;border:1px solid currentColor;border-radius:3px;padding:1px 7px;margin:2px 4px 2px 0;color:var(--green);vertical-align:middle}
+.tag.found{color:var(--green)}.tag.family{color:var(--blue)}.tag.tree{color:var(--purple)}.tag.guess{color:var(--gold)}.tag.dead{color:var(--red)}.tag.open{color:var(--red)}
+.note{border-left:3px solid var(--gold);padding:12px 18px;background:var(--shade);margin:15px 0}
+.guessbox{border:1px dashed var(--gold);border-radius:6px;padding:10px 14px;margin:12px 0;background:#fbf5e8}
+.guessbox::before{content:"Guess · ";font-weight:750;color:var(--gold);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.chapter{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:22px 0;border-top:1px dashed var(--line)}
+.chapter:first-of-type{border-top:0}
+.chapter .when{font-family:Georgia,serif;font-size:20px;color:var(--gold)}
+.chapter .when small{display:block;font-family:system-ui,sans-serif;font-size:12px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.tablewrap{overflow:auto}
+table{width:100%;border-collapse:collapse;background:var(--white);font-size:14px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--th)}
+.question{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:7px;padding:20px;margin:0 0 16px}
+.question h3{margin-top:4px}
+.question dl{display:grid;grid-template-columns:150px 1fr;gap:6px 16px;margin:12px 0 0}
+.question dt{font-weight:700;font-size:14px;color:var(--muted)}.question dd{margin:0}
+.question ul{margin:0;padding-left:20px}
+.deadends li{margin:0 0 12px}
+.entry{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.entry .date{font-variant-numeric:tabular-nums;font-weight:700;color:var(--green)}
+.entry h3{font-size:19px}
+.source-links{font-size:13px;color:var(--muted);margin:6px 0}.source-links a{font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:10px 0 0}
+footer{padding:25px 16px;color:var(--muted);font-size:13px;max-width:1128px;margin:auto}
+@media(max-width:620px){.chapter,.entry{grid-template-columns:1fr;gap:4px}.question dl{grid-template-columns:1fr}h2{font-size:30px}header{padding-top:40px}}
+@media print{nav{display:none}header{background:#fff;color:#000;padding:20px}header p{color:#000}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e6e8df;--muted:#a7ae9f;--paper:#1c221e;--white:#252c27;--line:#3b453d;--green:#8fc0a4;--gold:#d9a467;--red:#e08a7c;--blue:#8db6d6;--purple:#c3a3d3;--shade:#2e2a22;--th:#2d362f}
+:root:not([data-theme="light"]) header{background:#26392e}
+:root:not([data-theme="light"]) .guessbox{background:#2c271d}}
+:root[data-theme="dark"]{--ink:#e6e8df;--muted:#a7ae9f;--paper:#1c221e;--white:#252c27;--line:#3b453d;--green:#8fc0a4;--gold:#d9a467;--red:#e08a7c;--blue:#8db6d6;--purple:#c3a3d3;--shade:#2e2a22;--th:#2d362f}
+</style>
+<style>
+/* Tree page additions */
+.glance{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:18px 0 6px;padding:0;list-style:none}
+.glance li a{display:block;height:100%;text-decoration:none;color:var(--ink);background:var(--white);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:6px;padding:10px 12px}
+.glance li.unknown a{border-top-style:dashed;border-top-color:var(--gold)}
+.glance li.living a{border-top-color:var(--blue)}
+.glance .n{display:block;font-size:11px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.glance .who{display:block;font-family:Georgia,serif;font-size:17px;line-height:1.25;margin:2px 0}
+.glance .yrs{display:block;font-size:13px;color:var(--muted)}
+.line{position:relative;margin:10px 0 0;padding:0}
+.gen{position:relative;display:grid;grid-template-columns:120px 1fr;gap:22px;padding:0 0 34px;scroll-margin-top:70px}
+.gen::before{content:"";position:absolute;left:59px;top:58px;bottom:0;border-left:2px solid var(--line)}
+.gen:last-child::before{display:none}
+.gen .num{position:relative;z-index:1;text-align:center}
+.gen .num b{display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin:0 auto 6px;border-radius:50%;background:var(--green);color:var(--paper);font-family:Georgia,serif;font-size:24px;font-weight:400}
+.gen.unknown .num b{background:var(--paper);color:var(--gold);border:2px dashed var(--gold)}
+.gen.living .num b{background:var(--blue)}
+.gen .num span{display:block;font-size:12px;color:var(--muted);line-height:1.35}
+.couple{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:0}
+.person{background:var(--white);border:1px solid var(--line);border-radius:7px;padding:16px 18px}
+.person.direct{border-left:4px solid var(--green)}
+.gen.unknown .person.direct{border-left:4px dashed var(--gold)}
+.gen.living .person.direct{border-left-color:var(--blue)}
+.person h3{font-size:21px;margin:2px 0 4px}
+.person p{margin:4px 0;font-size:15px}
+.person .role{font-size:11px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.amp{display:flex;align-items:center;justify-content:center;padding:0 10px;font-family:Georgia,serif;font-size:24px;color:var(--gold)}
+.marriage{font-size:14px;color:var(--muted);margin:8px 0 0}
+.sibs{margin:12px 0 0;font-size:14.5px}
+.sibs summary{cursor:pointer;font-weight:650;color:var(--green)}
+.sibs ul{margin:8px 0 0;padding-left:20px}.sibs li{margin:0 0 6px}
+.facts{margin:10px 0 0;padding-left:18px;font-size:14.5px}.facts li{margin:0 0 4px}
+.evidence th:first-child{width:26%}
+.lead-list{counter-reset:lead;list-style:none;padding:0;margin:0}
+.lead-list li{counter-increment:lead;position:relative;background:var(--white);border:1px solid var(--line);border-radius:7px;padding:16px 18px 16px 58px;margin:0 0 12px}
+.lead-list li::before{content:counter(lead);position:absolute;left:16px;top:15px;width:28px;height:28px;border-radius:50%;background:var(--green);color:var(--paper);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.lead-list h3{font-size:18px;margin:0 0 4px}
+@media(max-width:820px){.glance{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){
+  .glance{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gen{grid-template-columns:1fr;gap:10px}
+  .gen::before{display:none}
+  .gen .num{display:flex;align-items:center;gap:12px;text-align:left}
+  .gen .num b{margin:0;width:42px;height:42px;font-size:20px;flex:none}
+  .couple{grid-template-columns:1fr}
+  .amp{padding:4px 0}
+}
+@media print{.sibs[open] summary{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Six generations · Scotland to the present</div>
+  <h1>The Johnston line</h1>
+  <p>One family line, parent to child, from James and Ellen Johnston, born in Scotland, to Jace, the newest generation. The oldest step is still the open question: where in Scotland did James and Ellen come from?</p>
+  <p style="font-size:15px"><a href="index.html">← Johnston Family Archive</a> · <a href="research.html">The research journal</a></p>
+</header>
+
+<nav>
+  <a href="#line">Six generations</a>
+  <a href="#scotland">Where in Scotland?</a>
+  <a href="#reasoning">What the records hint</a>
+  <a href="#next">Next steps</a>
+  <a href="#key">How to read this page</a>
+</nav>
+
+<main>
+
+<section id="line">
+  <h2>Six generations</h2>
+  <p class="lede">Each generation shows the direct ancestor of Jace, their spouse, and their brothers and sisters. The first generation is outlined with a dashed border because nothing about James and Ellen has been found beyond their names and their Scottish birth.</p>
+
+  <ol class="glance" aria-label="The six generations at a glance">
+    <li class="unknown"><a href="#gen1"><span class="n">Gen 1</span><span class="who">James &amp; Ellen</span><span class="yrs">Born Scotland</span></a></li>
+    <li><a href="#gen2"><span class="n">Gen 2</span><span class="who">Robert &amp; Charlotte</span><span class="yrs">c. 1856 – 1920s</span></a></li>
+    <li><a href="#gen3"><span class="n">Gen 3</span><span class="who">Wyatt &amp; Joan</span><span class="yrs">1912 – 1986</span></a></li>
+    <li class="living"><a href="#gen4"><span class="n">Gen 4</span><span class="who">David &amp; Mary</span><span class="yrs">Born 1955</span></a></li>
+    <li class="living"><a href="#gen5"><span class="n">Gen 5</span><span class="who">Chris &amp; Melissa</span><span class="yrs">Married 2017</span></a></li>
+    <li class="living"><a href="#gen6"><span class="n">Gen 6</span><span class="who">Jace</span><span class="yrs">Newest generation</span></a></li>
+  </ol>
+
+  <div class="legend">
+    <span><span class="tag found">Confirmed</span> seen in an original record</span>
+    <span><span class="tag family">Family account</span> recollection</span>
+    <span><span class="tag tree">Online tree</span> not yet checked</span>
+    <span><span class="tag guess">Guess</span> an inference to test</span>
+  </div>
+
+  <div class="line" style="margin-top:30px">
+
+    <!-- GENERATION 1 -->
+    <article class="gen unknown" id="gen1">
+      <div class="num"><b>1</b><span>Robert’s parents<br>born before c. 1835</span></div>
+      <div>
+        <div class="couple">
+          <div class="person direct">
+            <div class="role">Father</div>
+            <h3>James G. Johnston</h3>
+            <p>Born in Scotland. Middle name possibly Gordon <span class="tag guess">Guess</span></p>
+          </div>
+          <div class="amp">&amp;</div>
+          <div class="person">
+            <div class="role">Mother</div>
+            <h3>Ellen</h3>
+            <p>Born in Scotland. Maiden name not recorded. In Scottish records she may appear as <i>Helen</i>.</p>
+          </div>
+        </div>
+        <ul class="facts">
+          <li>Named as Robert’s parents on his 1883 marriage registration. <span class="tag found">Confirmed</span> <span class="source-links" style="display:inline"><a href="records/1883_marriage_himsworth_robert-johnston-emma-whelan.jpg" target="_blank" rel="noopener">1883 marriage</a></span></li>
+          <li>Both born in Scotland, according to Robert’s answers in the 1891 and 1921 censuses. <span class="tag found">Confirmed</span> <span class="source-links" style="display:inline"><a href="records/1891_census_himsworth_robert-emma-johnston.jpg" target="_blank" rel="noopener">1891 census</a> · <a href="records/1921_census_perry_robert-charlotte-johnston.jpg" target="_blank" rel="noopener">1921 census</a></span></li>
+          <li>If Robert was born in the United States about 1856, as both censuses say, James and Ellen had left Scotland by then. <span class="tag guess">Guess</span></li>
+        </ul>
+        <p class="marriage">Where and when they married, and where they were from in Scotland, is unknown. See <a href="#scotland">Where in Scotland?</a></p>
+      </div>
+    </article>
+
+    <!-- GENERATION 2 -->
+    <article class="gen" id="gen2">
+      <div class="num"><b>2</b><span>c. 1856 –<br>1920s</span></div>
+      <div>
+        <div class="couple">
+          <div class="person direct">
+            <div class="role">Son of James &amp; Ellen</div>
+            <h3>Robert Johnston</h3>
+            <p>Born c. 1856–57, United States (1891 and 1921 censuses) or Ontario (1883 marriage). Farmer, Presbyterian. Died between 1921 and 1931.</p>
+          </div>
+          <div class="amp">&amp;</div>
+          <div class="person">
+            <div class="role">Second wife</div>
+            <h3>Charlotte Effie Cary</h3>
+            <p>1870–1959. Born in Milton, Vermont, according to her 1927 border card.</p>
+          </div>
+        </div>
+        <p class="marriage">Married 13 September 1900, Mooers, Clinton County, New York (indexed under “Johnson”). <span class="tag found">Index</span></p>
+        <details class="sibs">
+          <summary>Robert’s first marriage and his other children</summary>
+          <ul>
+            <li>Robert first married <b>Emma Marie Whelan</b> (c. 1863–1899), daughter of James and Sophia Whelan, at Himsworth on 19 November 1883.</li>
+            <li>Children of Robert and Emma: James Gordon (b. 1891), Anna Mary (1892–1966, m. James Delbert Sargent), William (b. 1894) and Ellen Sophia “Ella” (1897–1928). <span class="tag tree">Online tree</span> for most dates; James Gordon is in the 1891 census.</li>
+            <li>Children of Robert and Charlotte: James Robert “Uncle Jim” (1906–1975), Martha (1908–1922), Clara Effie (1910–1982, m. John Calvin Hanson) and Wyatt Walter (1912–1986).</li>
+            <li>No brothers or sisters of Robert have been identified yet.</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+
+    <!-- GENERATION 3 -->
+    <article class="gen" id="gen3">
+      <div class="num"><b>3</b><span>1912 –<br>1986</span></div>
+      <div>
+        <div class="couple">
+          <div class="person direct">
+            <div class="role">Son of Robert &amp; Charlotte</div>
+            <h3>Wyatt Walter Johnston</h3>
+            <p>Born 26 July 1912 on Lot 26, Concession 10, Himsworth, the farm now under the Hydro Pond. Died 1986. Buried in Emsdale Cemetery.</p>
+            <p class="source-links"><a href="records/1912_birth_himsworth_wyatt-walter-johnston.jpg" target="_blank" rel="noopener">Birth registration</a> · <a href="records/2011_gravestone_emsdale_wyatt-and-joan-johnston.png" target="_blank" rel="noopener">Gravestone</a></p>
+          </div>
+          <div class="amp">&amp;</div>
+          <div class="person">
+            <div class="role">Wife</div>
+            <h3>Joan Ada Orton</h3>
+            <p>1921–2011. Born in London, England. Her book is one of the family’s main sources.</p>
+          </div>
+        </div>
+        <p class="marriage">Married 1948. <a href="index.html#joan">Joan &amp; Wyatt’s story</a></p>
+        <details class="sibs">
+          <summary>Wyatt’s brothers and sisters</summary>
+          <ul>
+            <li>James Robert, “Uncle Jim” (1906–1975), farmed Lot 9, Perry.</li>
+            <li>Martha (1908–1922).</li>
+            <li>Clara Effie (1910–1982), married John Calvin Hanson.</li>
+            <li>Half-siblings from Robert’s first marriage: James Gordon, Anna Mary, William and Ella.</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+
+    <!-- GENERATION 4 -->
+    <article class="gen living" id="gen4">
+      <div class="num"><b>4</b><span>Born<br>1955</span></div>
+      <div>
+        <div class="couple">
+          <div class="person direct">
+            <div class="role">Son of Wyatt &amp; Joan</div>
+            <h3>David Raymond Johnston</h3>
+            <p>Born 25 May 1955, twin of Mary Ruth. Heard the story of the farm under the Hydro Pond first-hand from Wyatt. <span class="tag family">Family account</span></p>
+          </div>
+          <div class="amp">&amp;</div>
+          <div class="person">
+            <div class="role">Wife</div>
+            <h3>Mary</h3>
+            <p>Living.</p>
+          </div>
+        </div>
+        <details class="sibs">
+          <summary>David’s brother and sister</summary>
+          <ul>
+            <li>Robert William (1949–2021), University of Waterloo graduate. <a href="https://www.legacy.com/ca/obituaries/durhamregion/name/robert-johnston-obituary?id=40374262" target="_blank" rel="noopener">Obituary</a></li>
+            <li>Mary Ruth (1955–2020), David’s twin, worked more than 30 years at the Almaguin News. <a href="https://www.opatovskyfuneralhome.com/obituaries/mary-johnston" target="_blank" rel="noopener">Obituary</a></li>
+          </ul>
+        </details>
+      </div>
+    </article>
+
+    <!-- GENERATION 5 -->
+    <article class="gen living" id="gen5">
+      <div class="num"><b>5</b><span>Living</span></div>
+      <div>
+        <div class="couple">
+          <div class="person direct">
+            <div class="role">Son of David &amp; Mary</div>
+            <h3>Chris Johnston</h3>
+            <p>Living. Started this research in 2026 with a search of OnLand for the farm in his grandfather’s story.</p>
+          </div>
+          <div class="amp">&amp;</div>
+          <div class="person">
+            <div class="role">Wife</div>
+            <h3>Melissa (Missy)</h3>
+            <p>Living.</p>
+          </div>
+        </div>
+        <p class="marriage">Married 28 October 2017.</p>
+      </div>
+    </article>
+
+    <!-- GENERATION 6 -->
+    <article class="gen living" id="gen6">
+      <div class="num"><b>6</b><span>Living</span></div>
+      <div>
+        <div class="person direct" style="max-width:420px">
+          <div class="role">Child of Chris &amp; Melissa</div>
+          <h3>Jace</h3>
+          <p>The newest generation, and the reason for this page.</p>
+        </div>
+      </div>
+    </article>
+
+  </div>
+  <p class="muted">Living people are shown by first name only, with no birth dates. The tree follows one line of descent and is not a full list of descendants. The wider family is on the <a href="index.html#family">archive’s family tree</a>.</p>
+</section>
+
+<section id="scotland">
+  <h2>Where in Scotland?</h2>
+  <p class="lede">Short answer: not known yet. No record found so far names a Scottish parish, town or county for James or Ellen. What the records do give is a set of clues that narrow the search, and two records that could settle it.</p>
+
+  <div class="tablewrap">
+  <table class="evidence">
+    <thead><tr><th>Record</th><th>What it says about James and Ellen</th><th>What it adds</th></tr></thead>
+    <tbody>
+      <tr><td><a href="records/1883_marriage_himsworth_robert-johnston-emma-whelan.jpg" target="_blank" rel="noopener">1883 marriage, Himsworth</a> <span class="tag found">Confirmed</span></td><td>Parents “James G. Johnston and Ellen”. Ellen’s surname is ditto-marked, so her maiden name is not given.</td><td>The father’s middle initial G. Robert is Presbyterian, which fits a Scottish family.</td></tr>
+      <tr><td><a href="records/1891_census_himsworth_robert-emma-johnston.jpg" target="_blank" rel="noopener">1891 census, Himsworth</a> <span class="tag found">Confirmed</span></td><td>Robert (“Johnson, Robert S.”, 34) born United States; father and mother both born Scotland.</td><td>Robert’s own middle initial, S. His first known son, an infant, is named James Gordon.</td></tr>
+      <tr><td><a href="records/1921_census_perry_robert-charlotte-johnston.jpg" target="_blank" rel="noopener">1921 census, Perry</a> <span class="tag found">Confirmed</span></td><td>Robert, 65, born USA; father and mother born Scotland; origin Scotch; naturalized.</td><td>Year of immigration written as 1870, though the figure is cramped and could be read as 1880. Worth a second look.</td></tr>
+      <tr><td>1900 marriage, Mooers, New York, certificate 16763 <span class="tag open">Not yet seen</span></td><td>Index only so far.</td><td>New York marriage certificates of this period usually ask for both parents’ names and the groom’s birthplace. This is the best chance of Ellen’s maiden name.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="reasoning">
+  <h2>What the records hint</h2>
+  <p class="lede">These are inferences, not findings. Each one is a way to narrow the search, to be tested against an original record.</p>
+
+  <div class="guessbox"><b>James G. may be James Gordon.</b> Scottish families commonly named the first son after the father’s father. Robert’s first son on record, born in early 1891, is James Gordon Johnston. If Robert followed the custom, his father was James Gordon Johnston. One caution: Robert married in 1883, so there may have been earlier children who died young and are missing from the records.</div>
+
+  <div class="guessbox"><b>Ellen Sophia names both grandmothers.</b> Robert and Emma’s daughter Ellen Sophia (1897) carries the names of Ellen Johnston and Sophia Whelan. That supports the 1883 record’s “Ellen” as Robert’s mother.</div>
+
+  <div class="guessbox"><b>Gordon could be a family surname.</b> Scots often used a mother’s or grandmother’s maiden name as a middle name. “Gordon” might be the maiden name of James’s mother, which would be a second surname to search alongside Johnston. Gordon is most common in Aberdeenshire and the north-east, but it is widespread, so it does not by itself point to a place.</div>
+
+  <div class="guessbox"><b>Johnston points loosely to the south-west.</b> The surname is most heavily concentrated in Dumfriesshire, especially Annandale, and the Borders. That is only a starting likelihood. Johnstons were spread across Scotland by the 1800s, so it should not be used to pick a parish without a record.</div>
+
+  <div class="guessbox"><b>They probably married before leaving Scotland, or soon after.</b> With Robert born in the US about 1856, James and Ellen were most likely married by about 1855. Scottish civil registration began on 1 January 1855. A marriage in Scotland in 1855 would carry both sets of parents’ names, while an earlier one would only be in the parish registers, which often give much less.</div>
+
+  <h3 style="margin-top:28px">Leads already looked at</h3>
+  <ul class="deadends">
+    <li><span class="tag guess">Lead</span> 1861 census, Trafalgar Township, Halton County: a Johnston household with Ellen, 38, born Scotland, and a son James, 8. No Robert of the right age. <a href="records/1861_census_trafalgar-halton_johnston-ellen-scotland_lead.jpg" target="_blank" rel="noopener">Record</a></li>
+    <li><span class="tag guess">Lead</span> 1931 census, Perry: James Johnston, 50, single, born Ontario, mother born Scotland, living near the family. Too young to be Robert’s brother unless Ellen was much younger than James. Worth checking whether he was a relative. <a href="records/1931_census_perry_james-johnston-age50_lead.jpg" target="_blank" rel="noopener">Record</a></li>
+    <li><span class="tag guess">Unproven</span> 1891 Chapman and Croft: a Robert Johnston living with a widowed mother, Ellen, born Scotland. Our Robert was already married and enumerated in Himsworth in 1891, so this is probably another family.</li>
+    <li><span class="tag dead">Probably not ours</span> 1870 US census, Yonkers, New York: James Johnston, 42, born Scotland, but his wife is Martha and there is no Robert. <a href="records/1870_us-census_yonkers-ny_james-johnston_lead.jpg" target="_blank" rel="noopener">Record</a></li>
+    <li><span class="tag dead">Not ours</span> 1881 census, Stephenson and Brunel: Samuel and Elizabeth Johnston, Irish. <a href="records/1881_census_muskoka_samuel-johnston-family_not-ours.jpg" target="_blank" rel="noopener">Record</a></li>
+  </ul>
+</section>
+
+<section id="next">
+  <h2>Next steps</h2>
+  <p class="lede">In order of how likely each is to name a place in Scotland.</p>
+  <ol class="lead-list">
+    <li><h3>The 1900 Mooers marriage certificate</h3><p>Certificate 16763 (the archive once printed 16753). It may give Robert’s birthplace and both parents’ full names, including Ellen’s maiden name. Chris has asked the Mooers town historian; the certificate can also be ordered from the <a href="https://www.health.ny.gov/vital_records/genealogy" target="_blank" rel="noopener">New York State genealogy service</a>.</p></li>
+    <li><h3>Robert’s death record</h3><p>Ontario death registrations of the 1920s ask for the father’s name and birthplace and the mother’s maiden name and birthplace. Finding his death, likely 1923–24, could give a place in Scotland or at least Ellen’s surname. See the <a href="research.html#questions">death search</a>.</p></li>
+    <li><h3>James and Ellen in the 1860 or 1870 US census, or the 1871 Canadian census</h3><p>Look for James Johnston (or Johnson) with Ellen or Helen, born Scotland, and a son Robert born about 1856. Census birthplaces are usually just “Scotland”, but a household with brothers and sisters for Robert would open up their own records, which may name a place.</p></li>
+    <li><h3>Presbyterian church records, Nipissing and Parry Sound</h3><p>Robert was Presbyterian in 1883. Church marriage and baptism registers sometimes give more than the civil record, and a minister’s note may mention where a family came from.</p></li>
+    <li><h3>Naturalization</h3><p>The 1921 census marks Robert as naturalized. A naturalization record may give his birthplace and arrival, and sometimes his parents’ origin.</p></li>
+    <li><h3>ScotlandsPeople, last</h3><p>Only once a maiden name, a county, or a marriage year is known. Then search marriages of James Johnston to Ellen or Helen, about 1845–1856, and births of a James Gordon Johnston. Searching Johnston cold in Scotland returns thousands. <a href="https://www.scotlandspeople.gov.uk/" target="_blank" rel="noopener">ScotlandsPeople</a></p></li>
+  </ol>
+</section>
+
+<section id="key">
+  <h2>How to read this page</h2>
+  <p>Facts marked <span class="tag found">Confirmed</span> come from an original record, linked beside them. <span class="tag family">Family account</span> means a recollection passed down in the family. <span class="tag tree">Online tree</span> means a compiled tree such as FamilySearch that has not been checked against originals. <span class="tag guess">Guess</span> marks reasoning to test, and should never be copied into a tree as a fact.</p>
+  <p class="muted">When a new record answers a question here, update the tree, then add a dated entry to the <a href="research.html#log">research log</a>.</p>
+</section>
+
+</main>
+<footer>The Johnston line · part of the <a href="index.html">Johnston Family Archive</a>. Items marked Guess are inferences to test, not findings.</footer>
+</body>
+</html>
