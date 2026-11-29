@@ -69,7 +69,7 @@ footer{padding:25px 16px;color:var(--muted);font-size:13px;max-width:1128px;marg
 .ped-heads b{display:block;font-family:Georgia,serif;font-size:18px;font-weight:400;color:var(--ink)}
 .ped{position:relative;grid-auto-rows:minmax(50px,auto);row-gap:4px}
 .ped-lines{position:absolute;left:0;top:0;pointer-events:none;color:var(--line);z-index:0}
-.pbox{position:relative;z-index:1;align-self:center;text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:5px;padding:5px 22px 5px 8px;cursor:pointer;min-height:44px}
+.pbox{position:relative;z-index:1;align-self:center;text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:5px;padding:5px 30px 5px 8px;cursor:pointer;min-height:44px}
 .pbox:hover{border-color:var(--gold)}
 .pbox:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .pbox.sel{box-shadow:0 0 0 2px var(--gold)}
@@ -83,6 +83,11 @@ footer{padding:25px 16px;color:var(--muted);font-size:13px;max-width:1128px;marg
 .pn{position:absolute;top:4px;right:6px;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
 .pbox[data-n="1"],.pbox[data-n="2"],.pbox[data-n="3"]{padding:10px 22px 10px 10px}
 .pbox[data-n="1"] .pname{font-family:Georgia,serif;font-size:17px;font-weight:400}
+.pbox.paternal{border-width:2px;border-color:var(--gold);border-left:6px solid var(--gold)}
+.pbox.paternal.living{border-color:var(--gold)}
+.pat-line{stroke:var(--gold)}
+.s-pat{background:var(--white);border:2px solid var(--gold)!important;border-left:5px solid var(--gold)!important}
+.root-bar{font-size:14px;margin:10px 0 0}.root-bar:empty{display:none}.root-bar .linkbtn{margin-left:6px}
 .scroll-hint{display:none;font-size:13px;margin:6px 0 0}
 .panel{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:7px;padding:16px 20px;margin:16px 0}
 .panel .role{font-size:11px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
@@ -120,9 +125,10 @@ footer{padding:25px 16px;color:var(--muted);font-size:13px;max-width:1128px;marg
 
 <section id="line">
   <h2>Six generations</h2>
-  <p class="lede">The newest generation sits on the left. Each step to the right doubles: 2 parents, 4 grandparents, 8 great-grandparents, 16 great-great-grandparents and 32 third-great-grandparents, 63 places in all, on both the Johnston and Hummel sides. Select anyone to see what is known and where it comes from.</p>
+  <p class="lede">The newest generation sits on the left. Each step to the right doubles: 2 parents, 4 grandparents, 8 great-grandparents, 16 great-great-grandparents and 32 third-great-grandparents, 63 places in all, on both the Johnston and Hummel sides. Select anyone to see what is known and where it comes from. The gold boxes trace the Johnston paternal line, father to father, back to James G. Johnston of Scotland. To go further back than six generations on any branch, select a person and choose “Show 6 generations from here”.</p>
 
   <div class="legend">
+    <span><span class="swatch s-pat"></span>Johnston paternal line</span>
     <span><span class="swatch s-known"></span>Identified</span>
     <span><span class="swatch s-family"></span>Family account only</span>
     <span><span class="swatch s-living"></span>Living, name withheld</span>
@@ -130,6 +136,7 @@ footer{padding:25px 16px;color:var(--muted);font-size:13px;max-width:1128px;marg
   </div>
   <p class="muted" id="ped-count" style="font-size:14px;margin:6px 0 0"></p>
 
+  <p class="root-bar" id="root-bar"></p>
   <div class="ped-wrap" id="ped-wrap" tabindex="0" aria-label="Pedigree chart, scrolls sideways">
     <div class="ped-heads" id="ped-heads"></div>
     <div class="ped" id="ped"></div>
@@ -138,7 +145,7 @@ footer{padding:25px 16px;color:var(--muted);font-size:13px;max-width:1128px;marg
 
   <div class="panel" id="panel" aria-live="polite"></div>
 
-  <p class="muted">Living people are shown as “Living” with their surname only. Places are numbered in the usual genealogy way: a person’s father is twice their number and their mother is twice plus one, so the numbers stay the same as names are added.</p>
+  <p class="muted">Living people are shown as “Living” with their surname only. Places are numbered in the usual genealogy way: a person’s father is twice their number and their mother is twice plus one, so the numbers stay the same as names are added, with no limit on how far back they go.</p>
 </section>
 
 <script>
@@ -150,6 +157,10 @@ footer{padding:25px 16px;color:var(--muted);font-size:13px;max-width:1128px;marg
     Generation 1: 1        Generation 4: 8–15
     Generation 2: 2–3      Generation 5: 16–31
     Generation 3: 4–7      Generation 6: 32–63
+    Generation 7: 64–127, generation 8: 128–255, and so on with no limit.
+  The chart draws six generations at a time; anyone past the sixth is reached
+  with "Show 6 generations from here".
+  The Johnston paternal line is places 1, 2, 4, 8, 16, 32, 64, ...
   Fields:
     name     full name (shown only when living is not true)
     surname  used for living people, shown as "Living <surname>"
@@ -192,15 +203,22 @@ const PEOPLE = {
         "Scottish records may call her Helen."]}
 };
 
-const GEN_LABELS = ["Newest generation","Parents","Grandparents","Great-grandparents","2× great-grandparents","3× great-grandparents"];
+const SHOWN = 6; // generations drawn at once; the chart can be re-centred on anyone to go further back
 
 function gen(n){ return Math.floor(Math.log2(n)); }
+function genLabel(g){
+  if (g === 0) return "Newest generation";
+  if (g === 1) return "Parents";
+  if (g === 2) return "Grandparents";
+  if (g === 3) return "Great-grandparents";
+  return (g-2) + "× great-grandparents";
+}
+// The paternal (Johnston surname) line: place 1 and every father-of-a-father, i.e. powers of 2.
+function isPaternal(n){ return (n & (n-1)) === 0; }
 function relation(n){
   if (n === 1) return "The newest generation";
-  const path = [];
-  for (let k = n; k > 1; k = Math.floor(k/2)) path.unshift(k % 2 ? "mother" : "father");
-  const last = path.pop();
-  return path.length ? "The " + last + " of place " + Math.floor(n/2) : "The " + last;
+  const last = n % 2 ? "mother" : "father";
+  return "The " + last + " of place " + Math.floor(n/2);
 }
 function label(n){
   const p = PEOPLE[n];
@@ -211,70 +229,100 @@ function label(n){
 
 const ped = document.getElementById("ped");
 const heads = document.getElementById("ped-heads");
-GEN_LABELS.forEach((t,g)=>{ const d=document.createElement("div"); d.innerHTML="<b>"+(Math.pow(2,g))+"</b> "+t; heads.appendChild(d); });
-
-let named = 0;
-for (let n = 1; n < 64; n++){
-  const g = gen(n), i = n - Math.pow(2,g), span = 32 / Math.pow(2,g);
-  const L = label(n);
-  if (L.cls !== "empty") named++;
-  const b = document.createElement("button");
-  b.type = "button";
-  b.className = "pbox " + L.cls;
-  b.dataset.n = n;
-  b.style.gridColumn = (g+1);
-  b.style.gridRow = (i*span+1) + " / span " + span;
-  b.innerHTML = "<span class='pn'>" + n + "</span><span class='pname'>" + L.name + "</span><span class='psub'>" + L.sub + "</span>";
-  b.addEventListener("click", ()=>select(n));
-  ped.appendChild(b);
-}
-document.getElementById("ped-count").textContent = named + " of 63 places filled so far.";
-
+const wrap = document.getElementById("ped-wrap");
+const rootBar = document.getElementById("root-bar");
 const svgNS = "http://www.w3.org/2000/svg";
-const svg = document.createElementNS(svgNS,"svg");
-svg.setAttribute("class","ped-lines"); svg.setAttribute("aria-hidden","true");
-ped.appendChild(svg);
+let root = 1;
+
+function render(r){
+  root = r;
+  const g0 = gen(r), rows = Math.pow(2, SHOWN-1);
+  heads.innerHTML = ""; ped.innerHTML = "";
+  for (let k = 0; k < SHOWN; k++){
+    const d = document.createElement("div");
+    d.innerHTML = "<b>" + Math.pow(2, g0+k) + "</b> " + genLabel(g0+k);
+    heads.appendChild(d);
+  }
+  for (let k = 0; k < SHOWN; k++){
+    const first = r * Math.pow(2,k), span = rows / Math.pow(2,k);
+    for (let i = 0; i < Math.pow(2,k); i++){
+      const n = first + i, L = label(n);
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "pbox " + L.cls + (isPaternal(n) ? " paternal" : "");
+      b.dataset.n = n;
+      b.style.gridColumn = k+1;
+      b.style.gridRow = (i*span+1) + " / span " + span;
+      b.innerHTML = "<span class='pn'>" + n + "</span><span class='pname'>" + L.name + "</span><span class='psub'>" + L.sub + "</span>";
+      b.addEventListener("click", ()=>select(n));
+      ped.appendChild(b);
+    }
+  }
+  const svg = document.createElementNS(svgNS,"svg");
+  svg.setAttribute("class","ped-lines"); svg.setAttribute("aria-hidden","true"); svg.id = "ped-svg";
+  ped.appendChild(svg);
+  rootBar.innerHTML = r === 1 ? "" :
+    "Showing the ancestors of place " + r + " (" + label(r).name + "). <button type='button' class='linkbtn' id='back-root'>← Back to the newest generation</button>";
+  const back = document.getElementById("back-root");
+  if (back) back.addEventListener("click", ()=>{ render(1); select(1); centre(); });
+  drawLines();
+}
+
 function drawLines(){
+  const svg = document.getElementById("ped-svg");
   const r0 = ped.getBoundingClientRect();
   svg.setAttribute("width", ped.scrollWidth); svg.setAttribute("height", ped.scrollHeight);
-  let d = "";
-  for (let n = 1; n < 32; n++){
-    const c = ped.querySelector("[data-n='"+n+"'] "), f = ped.querySelector("[data-n='"+(2*n)+"']"), m = ped.querySelector("[data-n='"+(2*n+1)+"']");
+  let d = "", dp = "";
+  const last = root * Math.pow(2, SHOWN-1);
+  ped.querySelectorAll(".pbox").forEach(c=>{
+    const n = +c.dataset.n; if (n >= last) return;
+    const f = ped.querySelector("[data-n='"+(2*n)+"']"), m = ped.querySelector("[data-n='"+(2*n+1)+"']");
     const rc = c.getBoundingClientRect(), rf = f.getBoundingClientRect(), rm = m.getBoundingClientRect();
-    const x1 = rc.right - r0.left, y1 = rc.top + rc.height/2 - r0.top;
-    const xm = x1 + (rf.left - rc.right)/2;
+    const x1 = rc.right - r0.left, y1 = rc.top + rc.height/2 - r0.top, xm = x1 + (rf.left - rc.right)/2;
     const yf = rf.top + rf.height/2 - r0.top, ym = rm.top + rm.height/2 - r0.top, x2 = rf.left - r0.left;
-    d += "M"+x1+" "+y1+"H"+xm+"M"+xm+" "+yf+"V"+ym+"M"+xm+" "+yf+"H"+x2+"M"+xm+" "+ym+"H"+x2;
-  }
-  svg.innerHTML = "<path d='"+d+"' fill='none' stroke='currentColor' stroke-width='1.3'/>";
+    const toFather = "M"+x1+" "+y1+"H"+xm+"V"+yf+"H"+x2;
+    if (isPaternal(n)) dp += toFather; else d += toFather;
+    d += "M"+xm+" "+y1+"V"+ym+"H"+x2;
+  });
+  svg.innerHTML = "<path d='"+d+"' fill='none' stroke='currentColor' stroke-width='1.3'/>" +
+                  "<path class='pat-line' d='"+dp+"' fill='none' stroke-width='3'/>";
 }
-drawLines();
 window.addEventListener("resize", drawLines);
 if (document.fonts) document.fonts.ready.then(drawLines);
 
 const STATUS = {confirmed:"<span class='tag found'>Confirmed</span>", family:"<span class='tag family'>Family account</span>", tree:"<span class='tag tree'>Online tree</span>", guess:"<span class='tag guess'>Guess</span>"};
 function select(n){
+  if (!ped.querySelector("[data-n='"+n+"']")) render(n < 64 ? 1 : n);
   ped.querySelectorAll(".pbox.sel").forEach(e=>e.classList.remove("sel"));
-  ped.querySelector("[data-n='"+n+"']").classList.add("sel");
+  const box = ped.querySelector("[data-n='"+n+"']");
+  box.classList.add("sel");
   const p = PEOPLE[n], L = label(n), g = gen(n);
-  let h = "<div class='role'>Place " + n + " · " + GEN_LABELS[g] + " · " + relation(n) + "</div><h3>" + L.name + "</h3>";
+  let h = "<div class='role'>Place " + n + " · " + genLabel(g) + " · " + relation(n) + (isPaternal(n) && n>1 ? " · Johnston paternal line" : "") + "</div><h3>" + L.name + "</h3>";
   if (!p) h += "<p>Not yet identified. When this person is found, add them as place " + n + " in the list at the bottom of this page’s source.</p>";
   else if (p.living) h += "<p>Living. Names and dates of living family members are kept off the public page.</p>";
   else {
     h += "<p>" + (p.years ? p.years + " " : "") + (STATUS[p.status]||"") + "</p>";
     if (p.facts) h += "<ul class='facts'>" + p.facts.map(f=>"<li>"+f+"</li>").join("") + "</ul>";
   }
-  const kids = n > 1 ? "<button type='button' class='linkbtn' data-go='"+Math.floor(n/2)+"'>← Child (place "+Math.floor(n/2)+")</button>" : "";
-  const par = n < 32 ? "<button type='button' class='linkbtn' data-go='"+(2*n)+"'>Father →</button><button type='button' class='linkbtn' data-go='"+(2*n+1)+"'>Mother →</button>" : "";
-  h += "<div class='nav-row'>" + kids + par + "</div>";
+  let nav = "";
+  if (n > 1) nav += "<button type='button' class='linkbtn' data-go='"+Math.floor(n/2)+"'>← Child (place "+Math.floor(n/2)+")</button>";
+  nav += "<button type='button' class='linkbtn' data-go='"+(2*n)+"'>Father →</button><button type='button' class='linkbtn' data-go='"+(2*n+1)+"'>Mother →</button>";
+  if (n !== root) nav += "<button type='button' class='linkbtn' data-root='"+n+"'>Show " + SHOWN + " generations from here</button>";
+  h += "<div class='nav-row'>" + nav + "</div>";
   const panel = document.getElementById("panel");
   panel.innerHTML = h;
   panel.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{ const k=+b.dataset.go; select(k); ped.querySelector("[data-n='"+k+"']").scrollIntoView({block:"nearest",inline:"nearest"}); }));
+  panel.querySelectorAll("[data-root]").forEach(b=>b.addEventListener("click",()=>{ const k=+b.dataset.root; render(k); select(k); centre(); }));
 }
+function centre(){ wrap.scrollTop = (wrap.scrollHeight - wrap.clientHeight) / 2; wrap.scrollLeft = 0; }
+
+const filled = Object.keys(PEOPLE).filter(k=>+k < 64).length;
+document.getElementById("ped-count").textContent = filled + " of the 63 places in the first six generations are filled so far.";
+render(1);
 select(32);
-const wrap = document.getElementById("ped-wrap");
-wrap.scrollTop = (wrap.scrollHeight - wrap.clientHeight) / 2;
+centre();
 </script>
+
 
 <section id="scotland">
   <h2>Where in Scotland?</h2>
