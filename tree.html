@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Johnston Line</title>
+<meta name="description" content="A six-generation pedigree of the Johnston and Hummel families, and the search for where in Scotland James and Ellen Johnston came from.">
+<style>
+:root{--ink:#27382e;--muted:#687366;--paper:#f5f2e9;--white:#fffdf7;--line:#d9d6c9;--green:#315443;--gold:#a16b32;--red:#9a3b2e;--blue:#2f5875;--purple:#6b4a7a;--shade:#eee7d7;--th:#e5eadf}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+header{background:var(--green);color:#fffdf5;padding:64px max(16px,calc((100vw - 1080px)/2)) 46px}
+header a{color:#fffdf5}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.16}
+h1{font-size:clamp(40px,7vw,72px);font-weight:400;margin:14px 0}
+header p{max-width:680px;color:#e4e9df;font-size:19px}
+.eyebrow{font-size:12px;letter-spacing:.19em;text-transform:uppercase;font-weight:700}
+nav{position:sticky;top:0;background:var(--white);border-bottom:1px solid var(--line);z-index:3;display:flex;gap:22px;overflow:auto;padding:14px max(16px,calc((100vw - 1080px)/2));white-space:nowrap}
+a{color:var(--green)}nav a{text-decoration:none;font-size:14px;font-weight:650}
+main{max-width:1128px;margin:auto;padding:24px 16px 64px}
+section{padding:38px 0;border-bottom:1px solid var(--line);scroll-margin-top:60px}
+h2{font-size:36px;font-weight:400;margin:0 0 18px}h3{font-size:22px;margin:0 0 8px}
+p{margin:8px 0 14px}
+.lede{font-size:18px;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:7px;padding:20px}
+.muted{color:var(--muted)}
+.tag{display:inline-block;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.07em;border:1px solid currentColor;border-radius:3px;padding:1px 7px;margin:2px 4px 2px 0;color:var(--green);vertical-align:middle}
+.tag.found{color:var(--green)}.tag.family{color:var(--blue)}.tag.tree{color:var(--purple)}.tag.guess{color:var(--gold)}.tag.dead{color:var(--red)}.tag.open{color:var(--red)}
+.note{border-left:3px solid var(--gold);padding:12px 18px;background:var(--shade);margin:15px 0}
+.guessbox{border:1px dashed var(--gold);border-radius:6px;padding:10px 14px;margin:12px 0;background:#fbf5e8}
+.guessbox::before{content:"Guess · ";font-weight:750;color:var(--gold);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.chapter{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:22px 0;border-top:1px dashed var(--line)}
+.chapter:first-of-type{border-top:0}
+.chapter .when{font-family:Georgia,serif;font-size:20px;color:var(--gold)}
+.chapter .when small{display:block;font-family:system-ui,sans-serif;font-size:12px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.tablewrap{overflow:auto}
+table{width:100%;border-collapse:collapse;background:var(--white);font-size:14px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--th)}
+.question{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:7px;padding:20px;margin:0 0 16px}
+.question h3{margin-top:4px}
+.question dl{display:grid;grid-template-columns:150px 1fr;gap:6px 16px;margin:12px 0 0}
+.question dt{font-weight:700;font-size:14px;color:var(--muted)}.question dd{margin:0}
+.question ul{margin:0;padding-left:20px}
+.deadends li{margin:0 0 12px}
+.entry{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.entry .date{font-variant-numeric:tabular-nums;font-weight:700;color:var(--green)}
+.entry h3{font-size:19px}
+.source-links{font-size:13px;color:var(--muted);margin:6px 0}.source-links a{font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:10px 0 0}
+footer{padding:25px 16px;color:var(--muted);font-size:13px;max-width:1128px;margin:auto}
+@media(max-width:620px){.chapter,.entry{grid-template-columns:1fr;gap:4px}.question dl{grid-template-columns:1fr}h2{font-size:30px}header{padding-top:40px}}
+@media print{nav{display:none}header{background:#fff;color:#000;padding:20px}header p{color:#000}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e6e8df;--muted:#a7ae9f;--paper:#1c221e;--white:#252c27;--line:#3b453d;--green:#8fc0a4;--gold:#d9a467;--red:#e08a7c;--blue:#8db6d6;--purple:#c3a3d3;--shade:#2e2a22;--th:#2d362f}
+:root:not([data-theme="light"]) header{background:#26392e}
+:root:not([data-theme="light"]) .guessbox{background:#2c271d}}
+:root[data-theme="dark"]{--ink:#e6e8df;--muted:#a7ae9f;--paper:#1c221e;--white:#252c27;--line:#3b453d;--green:#8fc0a4;--gold:#d9a467;--red:#e08a7c;--blue:#8db6d6;--purple:#c3a3d3;--shade:#2e2a22;--th:#2d362f}
+</style>
+<style>
+/* Pedigree chart */
+.legend .swatch{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line)}
+.s-known{background:var(--white);border-left:4px solid var(--green)!important}
+.s-family{background:var(--white);border-left:4px solid var(--blue)!important}
+.s-living{background:var(--shade)}
+.s-empty{background:transparent;border:1px dashed var(--muted)!important}
+.ped-wrap{position:relative;margin:16px 0 0;overflow:auto;max-height:74vh;background:var(--white);border:1px solid var(--line);border-radius:8px;padding:0 14px 14px;overscroll-behavior:contain}
+.ped-heads,.ped{display:grid;grid-template-columns:repeat(6,150px);column-gap:24px;width:max-content}
+.ped-heads{position:sticky;top:0;z-index:2;background:var(--white);padding:12px 0 8px;border-bottom:1px solid var(--line);margin-bottom:8px;font-size:12px;color:var(--muted);line-height:1.3}
+.ped-heads b{display:block;font-family:Georgia,serif;font-size:18px;font-weight:400;color:var(--ink)}
+.ped{position:relative;grid-auto-rows:minmax(50px,auto);row-gap:4px}
+.ped-lines{position:absolute;left:0;top:0;pointer-events:none;color:var(--line);z-index:0}
+.pbox{position:relative;z-index:1;align-self:center;text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:5px;padding:5px 30px 5px 8px;cursor:pointer;min-height:44px}
+.pbox:hover{border-color:var(--gold)}
+.pbox:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.pbox.sel{box-shadow:0 0 0 2px var(--gold)}
+.pbox.known{background:var(--white);border-left-color:var(--green)}
+.pbox.family{background:var(--white);border-left-color:var(--blue)}
+.pbox.living{background:var(--shade);border-left-color:var(--muted)}
+.pbox.empty{background:transparent;border:1px dashed var(--line);color:var(--muted)}
+.pname{display:block;font-size:13.5px;line-height:1.2;font-weight:650}
+.pbox.empty .pname{font-weight:400;font-style:italic}
+.psub{display:block;font-size:11.5px;color:var(--muted);line-height:1.3;margin-top:1px}
+.pn{position:absolute;top:4px;right:6px;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pbox[data-n="1"],.pbox[data-n="2"],.pbox[data-n="3"]{padding:10px 22px 10px 10px}
+.pbox[data-n="1"] .pname{font-family:Georgia,serif;font-size:17px;font-weight:400}
+.pbox.paternal{border-width:2px;border-color:var(--gold);border-left:6px solid var(--gold)}
+.pbox.paternal.living{border-color:var(--gold)}
+.pat-line{stroke:var(--gold)}
+.s-pat{background:var(--white);border:2px solid var(--gold)!important;border-left:5px solid var(--gold)!important}
+.root-bar{font-size:14px;margin:10px 0 0}.root-bar:empty{display:none}.root-bar .linkbtn{margin-left:6px}
+.scroll-hint{display:none;font-size:13px;margin:6px 0 0}
+.panel{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:7px;padding:16px 20px;margin:16px 0}
+.panel .role{font-size:11px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.panel h3{margin:4px 0 6px}
+.facts{margin:8px 0 0;padding-left:18px;font-size:15px}.facts li{margin:0 0 6px}
+.nav-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.linkbtn{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--line);background:var(--paper);color:var(--green);border-radius:4px;cursor:pointer}
+.evidence th:first-child{width:26%}
+.lead-list{counter-reset:lead;list-style:none;padding:0;margin:0}
+.lead-list li{counter-increment:lead;position:relative;background:var(--white);border:1px solid var(--line);border-radius:7px;padding:16px 18px 16px 58px;margin:0 0 12px}
+.lead-list li::before{content:counter(lead);position:absolute;left:16px;top:15px;width:28px;height:28px;border-radius:50%;background:var(--green);color:var(--paper);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.lead-list h3{font-size:18px;margin:0 0 4px}
+@media(max-width:1140px){.scroll-hint{display:block}}
+@media(max-width:620px){.ped-wrap{max-height:70vh;padding:0 10px 10px}.ped-heads,.ped{grid-template-columns:repeat(6,140px);column-gap:20px}}
+@media print{.ped-wrap{max-height:none;overflow:visible}.scroll-hint,.panel{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Six generations · both sides of the family</div>
+  <h1>The Johnston line</h1>
+  <p>Six generations back from the newest member of the family: 63 places, from parents to the 32 third-great-grandparents, among them James and Ellen Johnston, born in Scotland. Most places are still empty, ready to be filled as the research goes on.</p>
+  <p style="font-size:15px"><a href="index.html">← Johnston Family Archive</a> · <a href="research.html">The research journal</a></p>
+</header>
+
+<nav>
+  <a href="#line">Six generations</a>
+  <a href="#scotland">Where in Scotland?</a>
+  <a href="#reasoning">What the records hint</a>
+  <a href="#next">Next steps</a>
+  <a href="#key">How to read this page</a>
+</nav>
+
+<main>
+
+<section id="line">
+  <h2>Six generations</h2>
+  <p class="lede">The newest generation sits on the left. Each step to the right doubles: 2 parents, 4 grandparents, 8 great-grandparents, 16 great-great-grandparents and 32 third-great-grandparents, 63 places in all, on both the Johnston and Hummel sides. Select anyone to see what is known and where it comes from. The gold boxes trace the Johnston paternal line, father to father, back to James G. Johnston of Scotland. To go further back than six generations on any branch, select a person and choose “Show 6 generations from here”.</p>
+
+  <div class="legend">
+    <span><span class="swatch s-pat"></span>Johnston paternal line</span>
+    <span><span class="swatch s-known"></span>Identified</span>
+    <span><span class="swatch s-family"></span>Family account only</span>
+    <span><span class="swatch s-living"></span>Living, name withheld</span>
+    <span><span class="swatch s-empty"></span>Not yet identified</span>
+  </div>
+  <p class="muted" id="ped-count" style="font-size:14px;margin:6px 0 0"></p>
+
+  <p class="root-bar" id="root-bar"></p>
+  <div class="ped-wrap" id="ped-wrap" tabindex="0" aria-label="Pedigree chart, scrolls sideways">
+    <div class="ped-heads" id="ped-heads"></div>
+    <div class="ped" id="ped"></div>
+  </div>
+  <p class="muted scroll-hint">Scroll sideways to see every generation.</p>
+
+  <div class="panel" id="panel" aria-live="polite"></div>
+
+  <p class="muted">Living people are shown as “Living” with their surname only. Places are numbered in the usual genealogy way: a person’s father is twice their number and their mother is twice plus one, so the numbers stay the same as names are added, with no limit on how far back they go.</p>
+</section>
+
+<script>
+/*
+  HOW TO ADD SOMEONE
+  ==================
+  Each entry in PEOPLE is keyed by its place number. Place 1 is the newest
+  generation. For any place n, the father is 2n and the mother is 2n+1.
+    Generation 1: 1        Generation 4: 8–15
+    Generation 2: 2–3      Generation 5: 16–31
+    Generation 3: 4–7      Generation 6: 32–63
+    Generation 7: 64–127, generation 8: 128–255, and so on with no limit.
+  The chart draws six generations at a time; anyone past the sixth is reached
+  with "Show 6 generations from here".
+  The Johnston paternal line is places 1, 2, 4, 8, 16, 32, 64, ...
+  Fields:
+    name     full name (shown only when living is not true)
+    surname  used for living people, shown as "Living <surname>"
+    living   true hides the name, dates and notes on the public page
+    years    e.g. "1912–1986" or "c. 1856 – 1920s"
+    status   "confirmed" (original record), "family" (family account only),
+             "tree" (online tree only), "guess"
+    facts    list of short sentences; may contain HTML links to records/
+  Empty places do not need an entry; they show as "Not yet identified".
+*/
+const PEOPLE = {
+  1:  {living:true, surname:"Johnston", role:"The newest generation"},
+  2:  {living:true, surname:"Johnston"},
+  3:  {living:true, surname:"Hummel"},
+  4:  {living:true, surname:"Johnston"},
+  5:  {living:true, surname:""},
+  6:  {living:true, surname:"Hummel"},
+  8:  {name:"Wyatt Walter Johnston", years:"1912–1986", status:"confirmed", facts:[
+        "Born 26 July 1912 on Lot 26, Concession 10, Himsworth, the farm now under the Hydro Pond. <a href='records/1912_birth_himsworth_wyatt-walter-johnston.jpg' target='_blank' rel='noopener'>Birth registration</a>",
+        "Married Joan Ada Orton on 15 September 1948. Buried in Emsdale Cemetery. <a href='records/2011_gravestone_emsdale_wyatt-and-joan-johnston.png' target='_blank' rel='noopener'>Gravestone</a>",
+        "Brothers and sisters: James Robert, “Uncle Jim” (1906–1975), Martha (1908–1922), Clara Effie (1910–1982, m. John Calvin Hanson). Half-siblings James Gordon, Anna Mary, William and Ella."]},
+  9:  {name:"Joan Ada Orton", years:"1921–2011", status:"confirmed", facts:[
+        "Born 1921 at 30 Temple Fortune Hill, north London. Came to Canada in 1947.",
+        "Her written recollections are one of the family’s main sources. <a href='index.html#joan'>Joan &amp; Wyatt</a>"]},
+  12: {name:"Clifford Henry Hummel", status:"family", facts:[
+        "Father of place 6, according to family information. Not yet confirmed by a record.",
+        "Received land from Magdalena, widow of Casper Hummel, in 1951. That is a land transfer, not proof of a parent-child link. Family recollection mentions adoptions in the Hummel line. <a href='hummel.html'>Hummel notes</a>"]},
+  16: {name:"Robert Johnston", years:"c. 1856 – 1920s", status:"confirmed", facts:[
+        "Born about 1856–57 in the United States (1891 and 1921 censuses) or Ontario (1883 marriage). Farmer, Presbyterian. Died between the 1921 and 1931 censuses. <a href='research.html'>The hunt for Robert</a>",
+        "First married Emma Marie Whelan (c. 1863–1899) at Himsworth in 1883: children James Gordon, Anna Mary, William and Ellen Sophia. <a href='records/1883_marriage_himsworth_robert-johnston-emma-whelan.jpg' target='_blank' rel='noopener'>1883 marriage</a>",
+        "Married Charlotte Effie Cary at Mooers, New York, on 13 September 1900."]},
+  17: {name:"Charlotte Effie Cary", years:"1870–1959", status:"confirmed", facts:[
+        "Born in Milton, Vermont, according to her 1927 border card. Her parents are not yet identified. <a href='records/1927_border-crossing_rouses-point_charlotte-and-james-johnston.jpg' target='_blank' rel='noopener'>Border card</a>",
+        "Bought Lot 26, Himsworth, in 1903 and Lot 8, Perry, in 1918, both in her own name. <a href='records/1959_gravestone_emsdale_charlotte-cary-johnston.png' target='_blank' rel='noopener'>Gravestone</a>"]},
+  32: {name:"James G. Johnston", years:"Born Scotland", status:"confirmed", facts:[
+        "Named as Robert’s father on the 1883 marriage. Born in Scotland, according to the 1891 and 1921 censuses.",
+        "The G. may stand for Gordon, since Robert’s first son on record is James Gordon. <span class='tag guess'>Guess</span> <a href='#scotland'>Where in Scotland?</a>"]},
+  33: {name:"Ellen", years:"Born Scotland", status:"confirmed", facts:[
+        "Named as Robert’s mother on the 1883 marriage, with no maiden name. Born in Scotland, according to the 1891 and 1921 censuses.",
+        "Scottish records may call her Helen."]}
+};
+
+const SHOWN = 6; // generations drawn at once; the chart can be re-centred on anyone to go further back
+
+function gen(n){ return Math.floor(Math.log2(n)); }
+function genLabel(g){
+  if (g === 0) return "Newest generation";
+  if (g === 1) return "Parents";
+  if (g === 2) return "Grandparents";
+  if (g === 3) return "Great-grandparents";
+  return (g-2) + "× great-grandparents";
+}
+// The paternal (Johnston surname) line: place 1 and every father-of-a-father, i.e. powers of 2.
+function isPaternal(n){ return (n & (n-1)) === 0; }
+function relation(n){
+  if (n === 1) return "The newest generation";
+  const last = n % 2 ? "mother" : "father";
+  return "The " + last + " of place " + Math.floor(n/2);
+}
+function label(n){
+  const p = PEOPLE[n];
+  if (!p) return {name:"Not yet identified", sub: (n%2 ? "Mother" : "Father") + " of " + Math.floor(n/2), cls:"empty"};
+  if (p.living) return {name: ("Living " + (p.surname||"")).trim(), sub:"Name withheld", cls:"living"};
+  return {name:p.name, sub:p.years||"", cls: p.status === "confirmed" ? "known" : "family"};
+}
+
+const ped = document.getElementById("ped");
+const heads = document.getElementById("ped-heads");
+const wrap = document.getElementById("ped-wrap");
+const rootBar = document.getElementById("root-bar");
+const svgNS = "http://www.w3.org/2000/svg";
+let root = 1;
+
+function render(r){
+  root = r;
+  const g0 = gen(r), rows = Math.pow(2, SHOWN-1);
+  heads.innerHTML = ""; ped.innerHTML = "";
+  for (let k = 0; k < SHOWN; k++){
+    const d = document.createElement("div");
+    d.innerHTML = "<b>" + Math.pow(2, g0+k) + "</b> " + genLabel(g0+k);
+    heads.appendChild(d);
+  }
+  for (let k = 0; k < SHOWN; k++){
+    const first = r * Math.pow(2,k), span = rows / Math.pow(2,k);
+    for (let i = 0; i < Math.pow(2,k); i++){
+      const n = first + i, L = label(n);
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "pbox " + L.cls + (isPaternal(n) ? " paternal" : "");
+      b.dataset.n = n;
+      b.style.gridColumn = k+1;
+      b.style.gridRow = (i*span+1) + " / span " + span;
+      b.innerHTML = "<span class='pn'>" + n + "</span><span class='pname'>" + L.name + "</span><span class='psub'>" + L.sub + "</span>";
+      b.addEventListener("click", ()=>select(n));
+      ped.appendChild(b);
+    }
+  }
+  const svg = document.createElementNS(svgNS,"svg");
+  svg.setAttribute("class","ped-lines"); svg.setAttribute("aria-hidden","true"); svg.id = "ped-svg";
+  ped.appendChild(svg);
+  rootBar.innerHTML = r === 1 ? "" :
+    "Showing the ancestors of place " + r + " (" + label(r).name + "). <button type='button' class='linkbtn' id='back-root'>← Back to the newest generation</button>";
+  const back = document.getElementById("back-root");
+  if (back) back.addEventListener("click", ()=>{ render(1); select(1); centre(); });
+  drawLines();
+}
+
+function drawLines(){
+  const svg = document.getElementById("ped-svg");
+  const r0 = ped.getBoundingClientRect();
+  svg.setAttribute("width", ped.scrollWidth); svg.setAttribute("height", ped.scrollHeight);
+  let d = "", dp = "";
+  const last = root * Math.pow(2, SHOWN-1);
+  ped.querySelectorAll(".pbox").forEach(c=>{
+    const n = +c.dataset.n; if (n >= last) return;
+    const f = ped.querySelector("[data-n='"+(2*n)+"']"), m = ped.querySelector("[data-n='"+(2*n+1)+"']");
+    const rc = c.getBoundingClientRect(), rf = f.getBoundingClientRect(), rm = m.getBoundingClientRect();
+    const x1 = rc.right - r0.left, y1 = rc.top + rc.height/2 - r0.top, xm = x1 + (rf.left - rc.right)/2;
+    const yf = rf.top + rf.height/2 - r0.top, ym = rm.top + rm.height/2 - r0.top, x2 = rf.left - r0.left;
+    const toFather = "M"+x1+" "+y1+"H"+xm+"V"+yf+"H"+x2;
+    if (isPaternal(n)) dp += toFather; else d += toFather;
+    d += "M"+xm+" "+y1+"V"+ym+"H"+x2;
+  });
+  svg.innerHTML = "<path d='"+d+"' fill='none' stroke='currentColor' stroke-width='1.3'/>" +
+                  "<path class='pat-line' d='"+dp+"' fill='none' stroke-width='3'/>";
+}
+window.addEventListener("resize", drawLines);
+if (document.fonts) document.fonts.ready.then(drawLines);
+
+const STATUS = {confirmed:"<span class='tag found'>Confirmed</span>", family:"<span class='tag family'>Family account</span>", tree:"<span class='tag tree'>Online tree</span>", guess:"<span class='tag guess'>Guess</span>"};
+function select(n){
+  if (!ped.querySelector("[data-n='"+n+"']")) render(n < 64 ? 1 : n);
+  ped.querySelectorAll(".pbox.sel").forEach(e=>e.classList.remove("sel"));
+  const box = ped.querySelector("[data-n='"+n+"']");
+  box.classList.add("sel");
+  const p = PEOPLE[n], L = label(n), g = gen(n);
+  let h = "<div class='role'>Place " + n + " · " + genLabel(g) + " · " + relation(n) + (isPaternal(n) && n>1 ? " · Johnston paternal line" : "") + "</div><h3>" + L.name + "</h3>";
+  if (!p) h += "<p>Not yet identified. When this person is found, add them as place " + n + " in the list at the bottom of this page’s source.</p>";
+  else if (p.living) h += "<p>Living. Names and dates of living family members are kept off the public page.</p>";
+  else {
+    h += "<p>" + (p.years ? p.years + " " : "") + (STATUS[p.status]||"") + "</p>";
+    if (p.facts) h += "<ul class='facts'>" + p.facts.map(f=>"<li>"+f+"</li>").join("") + "</ul>";
+  }
+  let nav = "";
+  if (n > 1) nav += "<button type='button' class='linkbtn' data-go='"+Math.floor(n/2)+"'>← Child (place "+Math.floor(n/2)+")</button>";
+  nav += "<button type='button' class='linkbtn' data-go='"+(2*n)+"'>Father →</button><button type='button' class='linkbtn' data-go='"+(2*n+1)+"'>Mother →</button>";
+  if (n !== root) nav += "<button type='button' class='linkbtn' data-root='"+n+"'>Show " + SHOWN + " generations from here</button>";
+  h += "<div class='nav-row'>" + nav + "</div>";
+  const panel = document.getElementById("panel");
+  panel.innerHTML = h;
+  panel.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{ const k=+b.dataset.go; select(k); ped.querySelector("[data-n='"+k+"']").scrollIntoView({block:"nearest",inline:"nearest"}); }));
+  panel.querySelectorAll("[data-root]").forEach(b=>b.addEventListener("click",()=>{ const k=+b.dataset.root; render(k); select(k); centre(); }));
+}
+function centre(){ wrap.scrollTop = (wrap.scrollHeight - wrap.clientHeight) / 2; wrap.scrollLeft = 0; }
+
+const filled = Object.keys(PEOPLE).filter(k=>+k < 64).length;
+document.getElementById("ped-count").textContent = filled + " of the 63 places in the first six generations are filled so far.";
+render(1);
+select(32);
+centre();
+</script>
+
+
+<section id="scotland">
+  <h2>Where in Scotland?</h2>
+  <p class="lede">Short answer: not known yet. No record found so far names a Scottish parish, town or county for James or Ellen. What the records do give is a set of clues that narrow the search, and two records that could settle it.</p>
+
+  <div class="tablewrap">
+  <table class="evidence">
+    <thead><tr><th>Record</th><th>What it says about James and Ellen</th><th>What it adds</th></tr></thead>
+    <tbody>
+      <tr><td><a href="records/1883_marriage_himsworth_robert-johnston-emma-whelan.jpg" target="_blank" rel="noopener">1883 marriage, Himsworth</a> <span class="tag found">Confirmed</span></td><td>Parents “James G. Johnston and Ellen”. Ellen’s surname is ditto-marked, so her maiden name is not given.</td><td>The father’s middle initial G. Robert is Presbyterian, which fits a Scottish family.</td></tr>
+      <tr><td><a href="records/1891_census_himsworth_robert-emma-johnston.jpg" target="_blank" rel="noopener">1891 census, Himsworth</a> <span class="tag found">Confirmed</span></td><td>Robert (“Johnson, Robert S.”, 34) born United States; father and mother both born Scotland.</td><td>Robert’s own middle initial, S. His first known son, an infant, is named James Gordon.</td></tr>
+      <tr><td><a href="records/1921_census_perry_robert-charlotte-johnston.jpg" target="_blank" rel="noopener">1921 census, Perry</a> <span class="tag found">Confirmed</span></td><td>Robert, 65, born USA; father and mother born Scotland; origin Scotch; naturalized.</td><td>Year of immigration written as 1870, though the figure is cramped and could be read as 1880. Worth a second look.</td></tr>
+      <tr><td>1900 marriage, Mooers, New York, certificate 16763 <span class="tag open">Not yet seen</span></td><td>Index only so far.</td><td>New York marriage certificates of this period usually ask for both parents’ names and the groom’s birthplace. This is the best chance of Ellen’s maiden name.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="reasoning">
+  <h2>What the records hint</h2>
+  <p class="lede">These are inferences, not findings. Each one is a way to narrow the search, to be tested against an original record.</p>
+
+  <div class="guessbox"><b>James G. may be James Gordon.</b> Scottish families commonly named the first son after the father’s father. Robert’s first son on record, born in early 1891, is James Gordon Johnston. If Robert followed the custom, his father was James Gordon Johnston. One caution: Robert married in 1883, so there may have been earlier children who died young and are missing from the records.</div>
+
+  <div class="guessbox"><b>Ellen Sophia names both grandmothers.</b> Robert and Emma’s daughter Ellen Sophia (1897) carries the names of Ellen Johnston and Sophia Whelan. That supports the 1883 record’s “Ellen” as Robert’s mother.</div>
+
+  <div class="guessbox"><b>Gordon could be a family surname.</b> Scots often used a mother’s or grandmother’s maiden name as a middle name. “Gordon” might be the maiden name of James’s mother, which would be a second surname to search alongside Johnston. Gordon is most common in Aberdeenshire and the north-east, but it is widespread, so it does not by itself point to a place.</div>
+
+  <div class="guessbox"><b>Johnston points loosely to the south-west.</b> The surname is most heavily concentrated in Dumfriesshire, especially Annandale, and the Borders. That is only a starting likelihood. Johnstons were spread across Scotland by the 1800s, so it should not be used to pick a parish without a record.</div>
+
+  <div class="guessbox"><b>They probably married before leaving Scotland, or soon after.</b> With Robert born in the US about 1856, James and Ellen were most likely married by about 1855. Scottish civil registration began on 1 January 1855. A marriage in Scotland in 1855 would carry both sets of parents’ names, while an earlier one would only be in the parish registers, which often give much less.</div>
+
+  <h3 style="margin-top:28px">Leads already looked at</h3>
+  <ul class="deadends">
+    <li><span class="tag guess">Lead</span> 1861 census, Trafalgar Township, Halton County: a Johnston household with Ellen, 38, born Scotland, and a son James, 8. No Robert of the right age. <a href="records/1861_census_trafalgar-halton_johnston-ellen-scotland_lead.jpg" target="_blank" rel="noopener">Record</a></li>
+    <li><span class="tag guess">Lead</span> 1931 census, Perry: James Johnston, 50, single, born Ontario, mother born Scotland, living near the family. Too young to be Robert’s brother unless Ellen was much younger than James. Worth checking whether he was a relative. <a href="records/1931_census_perry_james-johnston-age50_lead.jpg" target="_blank" rel="noopener">Record</a></li>
+    <li><span class="tag guess">Unproven</span> 1891 Chapman and Croft: a Robert Johnston living with a widowed mother, Ellen, born Scotland. Our Robert was already married and enumerated in Himsworth in 1891, so this is probably another family.</li>
+    <li><span class="tag dead">Probably not ours</span> 1870 US census, Yonkers, New York: James Johnston, 42, born Scotland, but his wife is Martha and there is no Robert. <a href="records/1870_us-census_yonkers-ny_james-johnston_lead.jpg" target="_blank" rel="noopener">Record</a></li>
+    <li><span class="tag dead">Not ours</span> 1881 census, Stephenson and Brunel: Samuel and Elizabeth Johnston, Irish. <a href="records/1881_census_muskoka_samuel-johnston-family_not-ours.jpg" target="_blank" rel="noopener">Record</a></li>
+  </ul>
+</section>
+
+<section id="next">
+  <h2>Next steps</h2>
+  <p class="lede">In order of how likely each is to name a place in Scotland.</p>
+  <ol class="lead-list">
+    <li><h3>The 1900 Mooers marriage certificate</h3><p>Certificate 16763 (the archive once printed 16753). It may give Robert’s birthplace and both parents’ full names, including Ellen’s maiden name. A request is with the Mooers town historian; the certificate can also be ordered from the <a href="https://www.health.ny.gov/vital_records/genealogy" target="_blank" rel="noopener">New York State genealogy service</a>.</p></li>
+    <li><h3>Robert’s death record</h3><p>Ontario death registrations of the 1920s ask for the father’s name and birthplace and the mother’s maiden name and birthplace. Finding his death, likely 1923–24, could give a place in Scotland or at least Ellen’s surname. See the <a href="research.html#questions">death search</a>.</p></li>
+    <li><h3>James and Ellen in the 1860 or 1870 US census, or the 1871 Canadian census</h3><p>Look for James Johnston (or Johnson) with Ellen or Helen, born Scotland, and a son Robert born about 1856. Census birthplaces are usually just “Scotland”, but a household with brothers and sisters for Robert would open up their own records, which may name a place.</p></li>
+    <li><h3>Presbyterian church records, Nipissing and Parry Sound</h3><p>Robert was Presbyterian in 1883. Church marriage and baptism registers sometimes give more than the civil record, and a minister’s note may mention where a family came from.</p></li>
+    <li><h3>Naturalization</h3><p>The 1921 census marks Robert as naturalized. A naturalization record may give his birthplace and arrival, and sometimes his parents’ origin.</p></li>
+    <li><h3>ScotlandsPeople, last</h3><p>Only once a maiden name, a county, or a marriage year is known. Then search marriages of James Johnston to Ellen or Helen, about 1845–1856, and births of a James Gordon Johnston. Searching Johnston cold in Scotland returns thousands. <a href="https://www.scotlandspeople.gov.uk/" target="_blank" rel="noopener">ScotlandsPeople</a></p></li>
+  </ol>
+</section>
+
+<section id="key">
+  <h2>How to read this page</h2>
+  <p>In the chart, a solid green edge marks someone identified from records, a blue edge someone known only from family information, and a dashed box a place not yet filled. Facts marked <span class="tag found">Confirmed</span> come from an original record, linked beside them. <span class="tag family">Family account</span> means a recollection passed down in the family. <span class="tag tree">Online tree</span> means a compiled tree such as FamilySearch that has not been checked against originals. <span class="tag guess">Guess</span> marks reasoning to test, and should never be copied into a tree as a fact.</p>
+  <p class="muted">When a new record answers a question here, update the tree, then add a dated entry to the <a href="research.html#log">research log</a>.</p>
+</section>
+
+</main>
+<footer>The Johnston line · part of the <a href="index.html">Johnston Family Archive</a>. Items marked Guess are inferences to test, not findings.</footer>
+</body>
+</html>
