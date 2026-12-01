@@ -6,7 +6,7 @@
 <title>The Johnston Line</title>
 <meta name="description" content="A six-generation pedigree of the Johnston and Hummel families, and the search for where in Scotland James and Ellen Johnston came from.">
 <style>
-:root{--ink:#27382e;--muted:#687366;--paper:#f5f2e9;--white:#fffdf7;--line:#d9d6c9;--green:#315443;--gold:#a16b32;--red:#9a3b2e;--blue:#2f5875;--purple:#6b4a7a;--shade:#eee7d7;--th:#e5eadf}
+:root{--ink:#27382e;--muted:#687366;--paper:#f5f2e9;--white:#fffdf7;--line:#d9d6c9;--green:#315443;--gold:#a16b32;--red:#9a3b2e;--blue:#2f5875;--purple:#6b4a7a;--teal:#1d8a8a;--shade:#eee7d7;--th:#e5eadf}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
 header{background:var(--green);color:#fffdf5;padding:64px max(16px,calc((100vw - 1080px)/2)) 46px}
@@ -26,7 +26,7 @@ p{margin:8px 0 14px}
 .card{background:var(--white);border:1px solid var(--line);border-radius:7px;padding:20px}
 .muted{color:var(--muted)}
 .tag{display:inline-block;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.07em;border:1px solid currentColor;border-radius:3px;padding:1px 7px;margin:2px 4px 2px 0;color:var(--green);vertical-align:middle}
-.tag.found{color:var(--green)}.tag.family{color:var(--blue)}.tag.tree{color:var(--purple)}.tag.guess{color:var(--gold)}.tag.dead{color:var(--red)}.tag.open{color:var(--red)}
+.tag.found{color:var(--green)}.tag.family{color:var(--blue)}.tag.tree{color:var(--purple)}.tag.guess{color:var(--gold)}.tag.likely{color:var(--teal)}.tag.lead{color:var(--gold)}.tag.book{color:var(--purple)}.tag.dead{color:var(--red)}.tag.open{color:var(--red)}
 .note{border-left:3px solid var(--gold);padding:12px 18px;background:var(--shade);margin:15px 0}
 .guessbox{border:1px dashed var(--gold);border-radius:6px;padding:10px 14px;margin:12px 0;background:#fbf5e8}
 .guessbox::before{content:"Guess · ";font-weight:750;color:var(--gold);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
@@ -51,10 +51,10 @@ th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vert
 footer{padding:25px 16px;color:var(--muted);font-size:13px;max-width:1128px;margin:auto}
 @media(max-width:620px){.chapter,.entry{grid-template-columns:1fr;gap:4px}.question dl{grid-template-columns:1fr}h2{font-size:30px}header{padding-top:40px}}
 @media print{nav{display:none}header{background:#fff;color:#000;padding:20px}header p{color:#000}}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e6e8df;--muted:#a7ae9f;--paper:#1c221e;--white:#252c27;--line:#3b453d;--green:#8fc0a4;--gold:#d9a467;--red:#e08a7c;--blue:#8db6d6;--purple:#c3a3d3;--shade:#2e2a22;--th:#2d362f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e6e8df;--muted:#a7ae9f;--paper:#1c221e;--white:#252c27;--line:#3b453d;--green:#8fc0a4;--gold:#d9a467;--red:#e08a7c;--blue:#8db6d6;--purple:#c3a3d3;--teal:#4fd1d1;--shade:#2e2a22;--th:#2d362f}
 :root:not([data-theme="light"]) header{background:#26392e}
 :root:not([data-theme="light"]) .guessbox{background:#2c271d}}
-:root[data-theme="dark"]{--ink:#e6e8df;--muted:#a7ae9f;--paper:#1c221e;--white:#252c27;--line:#3b453d;--green:#8fc0a4;--gold:#d9a467;--red:#e08a7c;--blue:#8db6d6;--purple:#c3a3d3;--shade:#2e2a22;--th:#2d362f}
+:root[data-theme="dark"]{--ink:#e6e8df;--muted:#a7ae9f;--paper:#1c221e;--white:#252c27;--line:#3b453d;--green:#8fc0a4;--gold:#d9a467;--red:#e08a7c;--blue:#8db6d6;--purple:#c3a3d3;--teal:#4fd1d1;--shade:#2e2a22;--th:#2d362f}
 </style>
 <style>
 /* Pedigree chart */
@@ -77,6 +77,12 @@ footer{padding:25px 16px;color:var(--muted);font-size:13px;max-width:1128px;marg
 .pbox.family{background:var(--white);border-left-color:var(--blue)}
 .pbox.tree{background:var(--white);border-left-color:var(--purple)}
 .s-tree{background:var(--white);border-left:4px solid var(--purple)!important}
+.pbox.likely{background:var(--white);border-left-color:var(--teal)}
+.s-likely{background:var(--white);border-left:4px solid var(--teal)!important}
+.pbox.book{background:var(--white);border-left-color:var(--purple);border-left-style:double}
+.pbox.lead{background:var(--white);border-style:dashed;border-left:4px dashed var(--gold)}
+.s-lead{background:var(--white);border:1px dashed var(--gold)!important;border-left:4px dashed var(--gold)!important}
+.more{display:block;font-size:11px;color:var(--gold);font-weight:650;margin-top:2px}
 .pbox.living{background:var(--shade);border-left-color:var(--muted)}
 .pbox.empty{background:transparent;border:1px dashed var(--line);color:var(--muted)}
 .pname{display:block;font-size:13.5px;line-height:1.2;font-weight:650}
@@ -111,7 +117,7 @@ footer{padding:25px 16px;color:var(--muted);font-size:13px;max-width:1128px;marg
 <header>
   <div class="eyebrow">Six generations · both sides of the family</div>
   <h1>The Johnston line</h1>
-  <p>Six generations back from the newest member of the family: 63 places, from parents to the 32 third-great-grandparents, among them James and Ellen Johnston, born in Scotland. Most places are still empty, ready to be filled as the research goes on.</p>
+  <p>Six generations back from the newest member of the family: 63 places, from parents to the 32 third-great-grandparents, among them James and Ellen Johnston, born in Scotland. Most places are still empty, ready to be filled as the research goes on. Charlotte Cary’s line now reaches back to Massachusetts in the 1670s, and Chris’s mother’s side is filled to the great-great-grandparents.</p>
   <p style="font-size:15px"><a href="index.html">← Johnston Family Archive</a> · <a href="research.html">The research journal</a></p>
 </header>
 
@@ -131,9 +137,11 @@ footer{padding:25px 16px;color:var(--muted);font-size:13px;max-width:1128px;marg
 
   <div class="legend">
     <span><span class="swatch s-pat"></span>Johnston paternal line</span>
-    <span><span class="swatch s-known"></span>Identified</span>
+    <span><span class="swatch s-known"></span>Proven from records</span>
+    <span><span class="swatch s-likely"></span>Likely, not yet proven</span>
+    <span><span class="swatch s-lead"></span>Lead only</span>
     <span><span class="swatch s-family"></span>Family account only</span>
-    <span><span class="swatch s-tree"></span>Online tree only</span>
+    <span><span class="swatch s-tree"></span>Online tree or compiled genealogy</span>
     <span><span class="swatch s-living"></span>Living, name withheld</span>
     <span><span class="swatch s-empty"></span>Not yet identified</span>
   </div>
@@ -169,8 +177,13 @@ footer{padding:25px 16px;color:var(--muted);font-size:13px;max-width:1128px;marg
     surname  used for living people, shown as "Living <surname>"
     living   true hides the name, dates and notes on the public page
     years    e.g. "1912–1986" or "c. 1856 – 1920s"
-    status   "confirmed" (original record), "family" (family account only),
-             "tree" (online tree only), "guess"
+    status   "confirmed" (an original record ties them to the child),
+             "likely" (strong evidence, not yet proven by a record),
+             "lead" (a candidate worth testing; not proven),
+             "family" (family account only), "tree" (online tree only),
+             "book" (a published or typescript compiled genealogy), "guess"
+    The colour shows how firmly a person is tied to the child next to them.
+    A "confirmed" link behind a "likely" one is only as sure as the likely one.
     facts    list of short sentences; may contain HTML links to records/
   Empty places do not need an entry; they show as "Not yet identified".
 */
@@ -181,12 +194,76 @@ const PEOPLE = {
   4:  {living:true, surname:"Johnston"},
   5:  {living:true, surname:"Humphries"},
   6:  {living:true, surname:"Hummel"},
-  10: {name:"Rev. Ralph Humphries", years:"1920–1992", status:"confirmed", facts:[
+  7:  {living:true, surname:"Levesque"},
+  10: {name:"Rev. Ralph E. Humphries", years:"1920–1992", status:"confirmed", facts:[
         "Father of place 5, according to family information.",
-        "A minister: his grave marker reads “Rev. Ralph”. Shares the marker with his wife Hazel, under the line “The Greatest Is Love”. <a href='records/2025_gravestone_ralph-and-hazel-humphries.jpg' target='_blank' rel='noopener'>Gravestone</a>"]},
+        "A minister: his grave marker reads “Rev. Ralph”. Shares the marker with his wife Hazel, under the line “The Greatest Is Love”. <a href='records/2025_gravestone_ralph-and-hazel-humphries.jpg' target='_blank' rel='noopener'>Gravestone</a>",
+        "Son of Cecil Humphries and Hester Scott (places 20 and 21)."]},
   11: {name:"Hazel Humphries (née Wood)", years:"1925–2025", status:"confirmed", facts:[
         "Mother of place 5, according to family information. Born Hazel Wood; her maiden name is from the family.",
-        "Years from the shared grave marker with Ralph. <a href='records/2025_gravestone_ralph-and-hazel-humphries.jpg' target='_blank' rel='noopener'>Gravestone</a>"]},
+        "Years from the shared grave marker with Ralph. <a href='records/2025_gravestone_ralph-and-hazel-humphries.jpg' target='_blank' rel='noopener'>Gravestone</a>",
+        "Daughter of Edgar John Wood and Daisy Bettle (places 22 and 23)."]},
+
+  /* ---- Humphries line: Ralph's father ---- */
+  20: {name:"Cecil Humphries", years:"b. 1886", status:"likely", facts:[
+        "Born 3 August 1886 in York Township, according to the 1901 census, where he is a son of William and Anne J. Humphries. Still at home with them in York South in 1911. <span class='tag found'>Confirmed</span>",
+        "That he is Ralph’s father comes from an Ancestry family tree; no birth or marriage record for Ralph has been seen yet. <span class='tag likely'>Likely</span>",
+        "The FamilySearch tree names Ralph’s father as “Edgar Humphries”. No record supports an Edgar, and Edgar was the name of Hazel’s father, Edgar John Wood, so it is probably a mix-up. <a href='records/tree_familysearch_edgar-humphries-hester-scot_family.jpg' target='_blank' rel='noopener'>FamilySearch screenshot</a>",
+        "Brothers and sisters: Mary E. (1877), George (1881), Harold (1883), David (1889), Norman (1892–1928) and Hattie (1894).",
+        "Cecil and Hester’s marriage record, about 1912–1919, would prove both of Ralph’s parents."]},
+  21: {name:"Hester (Esther) Scott", years:"b. 1891", status:"likely", facts:[
+        "Born May 1891 in South Hornsey, London. In the 1911 Canadian census she is “Esther”, 20, living with her parents Albert and Jemima Scott on Logan Avenue, Toronto. The family came from England in 1906 and was Baptist. <span class='tag found'>Confirmed</span>",
+        "Named as Ralph’s mother in both the FamilySearch tree (as “Hester Scot”) and Ancestry. Not yet seen on an original record. <span class='tag likely'>Likely</span>",
+        "A different Albert and Jemima Scott family lived in Tottenham, London, in 1911, with a younger Hester. That family is not ours."]},
+  40: {name:"William George Humphries", years:"1855–1935", status:"confirmed", facts:[
+        "Born 20 June 1855 in Canada West (1901 census). In 1861, aged 6, he is “Wm. G.” in his parents’ household in Niagara Township, Lincoln County.",
+        "Married Ann Jane (Annie) Collins on 25 October 1876 at Todmorden, by licence. He was 22, a farmer living at Queenston, Methodist; parents William and Elizabeth.",
+        "Head of the York Township household with Cecil in 1901 and 1911. After Ann Jane died in 1913 he married Rubecella, born England. In 1931, aged 77, he was a labourer at 137 Gowan Avenue, East York, with an Irish-born father given. Ancestry gives his death as 1935."]},
+  41: {name:"Ann Jane Collins", years:"c. 1854 – 1913", status:"confirmed", facts:[
+        "Born 31 May 1854 or 1855 in Canada (1901 and 1911 censuses). “Annie Collins”, 22, of Todmorden village, Church of England, when she married William Humphries in 1876. Her parents were George and Mary Anne Collins.",
+        "Died 12 July 1913 “in her 60th year”. Buried in St. John’s Norway Cemetery, Toronto, with her son Norman (died 25 May 1928, aged 36)."]},
+  80: {name:"William Humphries", years:"c. 1816–21 – 1897?", status:"confirmed", facts:[
+        "Named as William George’s father on the 1876 marriage. In the 1861 census for Niagara Township he is 40, a labourer and Baptist, with wife Eliz. Jane and children M. E. (9), Wm. G. (6), Jane A. (4) and Jas. H. (3).",
+        "Ancestry gives him 1816–1897. The 1861 age points to about 1821. His wife was a widow by 1901, which fits a death in the 1890s.",
+        "A James Humphries, 25, clerk, lived next door in 1861; perhaps a relative, not proven."]},
+  81: {name:"Elizabeth Jane (Putnam?)", years:"c. 1829 –", status:"confirmed", facts:[
+        "Named as William George’s mother on the 1876 marriage. “Eliz. Jane”, 30, Wesleyan Methodist, in the 1861 Niagara census. A widow born about 1829, living with William George’s family in 1901, when her origin was given as “Dutch”.",
+        "Her maiden name Putnam comes from an Ancestry hint and has not been seen in a record. <span class='tag likely'>Likely</span>"]},
+  82: {name:"George Collins", status:"confirmed", facts:[
+        "Named as Ann Jane’s father on her 1876 marriage at Todmorden. Nothing else known yet."]},
+  83: {name:"Mary Anne Collins", status:"confirmed", facts:[
+        "Named as Ann Jane’s mother on her 1876 marriage at Todmorden. Maiden name not known."]},
+
+  /* ---- Scott line: Ralph's mother ---- */
+  42: {name:"Albert Scott", years:"1869–1950", status:"confirmed", facts:[
+        "Born 3 March 1869 in Hackney, London; died 27 January 1950. A house painter and decorator. Dates from his gravestone.",
+        "In the 1891 census for South Hornsey he is 22, at 56 Shakespeare Road, with Jemima and a son aged 1. In the 1911 Canadian census the family is in Toronto, on Logan Avenue, having come from England in 1906, with Esther (Hester)."]},
+  43: {name:"Jemima H. Smith", years:"1870–1953", status:"confirmed", facts:[
+        "Born 27 August 1870 in Ipswich, Suffolk; died 20 December 1953. Dates from the gravestone she shares with Albert.",
+        "Wife of Albert in the 1891 South Hornsey and 1911 Toronto censuses."]},
+  84: {name:"Alfred Scott", years:"c. 1846 –", status:"lead", facts:[
+        "In the 1891 census Alfred Scott, 45, house decorator, born Kingsland, lived at the same address as Albert, 56 Shakespeare Road, South Hornsey, with his wife Hester and seven children.",
+        "Same trade, same house, and Albert named his daughter Hester. That makes Alfred a strong candidate for Albert’s father, but no record states it. Albert’s 1890 marriage record would name his father."]},
+  85: {name:"Hester Scott", years:"c. 1851 –", status:"lead", facts:[
+        "Alfred Scott’s wife, 40, in the 1891 South Hornsey census. A candidate for Albert’s mother on the same reasoning as Alfred. Maiden name unknown."]},
+
+  /* ---- Wood line: Hazel's father ---- */
+  22: {name:"Edgar John Wood", years:"b. c. 1889", status:"likely", facts:[
+        "Married Daisy W. D. Bettle in Toronto on 6 July 1910. He was 21, an accountant, Baptist, of 280 Clinton Street. His parents were Henry Charles Wood and Ellen Davis. <span class='tag found'>Confirmed</span>",
+        "That he is Hazel’s father comes from an Ancestry tree. Hazel’s 1925 birth registration would prove it. <span class='tag likely'>Likely</span>"]},
+  23: {name:"Daisy Winnifred Dora Bettle", years:"b. 1887", status:"likely", facts:[
+        "Born 3 October 1887 in Toronto to Frederick Robert Bettle, salesman, and Dora C. Penn. Her father registered the birth. <span class='tag found'>Confirmed</span>",
+        "In the 1891 Toronto census she is “Winnifred”, 3, with Robert and Dora C. Bettle, John H. (6) and Violet (1). Married Edgar John Wood on 6 July 1910, aged 22, of 150 Dundas Street; a witness was Olive Bettle.",
+        "That she is Hazel’s mother comes from an Ancestry tree. <span class='tag likely'>Likely</span>"]},
+  44: {name:"Henry Charles Wood", status:"confirmed", facts:[
+        "Named as Edgar’s father on his 1910 marriage in Toronto. Nothing else known yet."]},
+  45: {name:"Ellen Davis", status:"confirmed", facts:[
+        "Named as Edgar’s mother on his 1910 marriage in Toronto."]},
+  46: {name:"Frederick Robert Bettle", years:"b. c. 1864, England", status:"confirmed", facts:[
+        "Daisy’s father on her 1887 birth registration (salesman) and her 1910 marriage (“F. R. Bettle”, merchant).",
+        "In the 1891 Toronto census, 27, born England, Baptist, listed as “Robert” with “Fred” written above."]},
+  47: {name:"Dora C. Penn", years:"b. c. 1864, England", status:"confirmed", facts:[
+        "Daisy’s mother on her 1887 birth registration, which gives her maiden name, Penn. In the 1891 Toronto census, 27, born England, Baptist."]},
   8:  {name:"Wyatt Walter Johnston", years:"1912–1986", status:"confirmed", facts:[
         "Born 26 July 1912 on Lot 26, Concession 10, Himsworth, the farm now under the Hydro Pond. <a href='records/1912_birth_himsworth_wyatt-walter-johnston.jpg' target='_blank' rel='noopener'>Birth registration</a>",
         "Married Joan Ada Orton on 15 September 1948. Buried in Emsdale Cemetery. <a href='records/2011_gravestone_emsdale_wyatt-and-joan-johnston.png' target='_blank' rel='noopener'>Gravestone</a>",
@@ -194,21 +271,85 @@ const PEOPLE = {
   9:  {name:"Joan Ada Orton", years:"1921–2011", status:"confirmed", facts:[
         "Born 1921 at 30 Temple Fortune Hill, north London. Came to Canada in 1947.",
         "Her written recollections are one of the family’s main sources. <a href='index.html#joan'>Joan &amp; Wyatt</a>"]},
-  20: {name:"Edgar Humphries", years:"Deceased", status:"tree", facts:[
-        "Father of Rev. Ralph Humphries (place 10), according to the FamilySearch family tree (person PW6Y-42T). Not yet checked against an original record. <a href='records/tree_familysearch_edgar-humphries-hester-scot_family.jpg' target='_blank' rel='noopener'>FamilySearch screenshot</a>"]},
-  21: {name:"Hester Scot", years:"Deceased", status:"tree", facts:[
-        "Mother of Rev. Ralph Humphries (place 10) and wife of Edgar, according to the FamilySearch family tree (person P7LN-7ZN). No marriage event is recorded there. Not yet checked against an original record. <a href='records/tree_familysearch_edgar-humphries-hester-scot_family.jpg' target='_blank' rel='noopener'>FamilySearch screenshot</a>"]},
+  14: {name:"George Levesque", years:"1920–2007", status:"confirmed", facts:[
+        "Father of place 7, according to family information. The first name on the French side of the family.",
+        "Buried with Bernadette at Saint Mary’s Catholic Cemetery, North Bay, Ontario (Block O), under “Our love is forever”. <a href='https://www.findagrave.com/memorial/273696255' target='_blank' rel='noopener'>Find a Grave</a> · <a href='records/2007_gravestone_north-bay_george-and-bernadette-levesque.jpg' target='_blank' rel='noopener'>Gravestone</a>"]},
+  15: {name:"Bernadette Levesque", years:"1923–1998", status:"confirmed", facts:[
+        "Mother of place 7, according to family information. Her maiden name is not yet known.",
+        "Buried at Saint Mary’s Catholic Cemetery, North Bay, Ontario, Block O. Years from the shared gravestone with George, confirmed by Chris. <a href='https://www.findagrave.com/memorial/273696255' target='_blank' rel='noopener'>Find a Grave</a> · <a href='records/2007_gravestone_north-bay_george-and-bernadette-levesque.jpg' target='_blank' rel='noopener'>Gravestone</a>"]},
   12: {name:"Clifford Henry Hummel", status:"family", facts:[
         "Father of place 6, according to family information. Not yet confirmed by a record.",
         "Received land from Magdalena, widow of Casper Hummel, in 1951. That is a land transfer, not proof of a parent-child link. Family recollection mentions adoptions in the Hummel line. <a href='hummel.html'>Hummel notes</a>"]},
   16: {name:"Robert Johnston", years:"c. 1856 – 1920s", status:"confirmed", facts:[
         "Born about 1856–57 in the United States, probably Mooers, New York (1891 and 1921 censuses, 1922 death registration of his daughter); the 1883 marriage’s “Ontario” is the odd one out. Farmer, Presbyterian. Alive in October 1922, when he registered his daughter Martha’s death; died before the 1931 census. <a href='research.html'>The hunt for Robert</a>",
-        "Martha’s 1922 death registration gives his birthplace as Mooers, Clinton County, New York. He gave it himself as informant, and it fits the censuses’ “USA”. The family says he was American-born to Scottish parents. <span class='tag found'>Confirmed</span> <a href='records/1922_death_perry_martha-johnston.jpg' target='_blank' rel='noopener'>1922 death registration</a>",
-        "First married Emma Marie Whelan (c. 1863–1899) at Himsworth in 1883: children James Gordon, Anna Mary, William and Ellen Sophia. <a href='records/1883_marriage_himsworth_robert-johnston-emma-whelan.jpg' target='_blank' rel='noopener'>1883 marriage</a>",
+        "Martha’s 1922 death registration gives his birthplace as Mooers, Clinton County, New York. He gave it himself as informant, and it fits the censuses’ “USA” and Ella’s 1916 marriage declaration (“New York”, <a href='records/1916_marriage-declaration_richmond-vt_sabens-johnston.jpg' target='_blank' rel='noopener'>declaration</a>). The family says he was American-born to Scottish parents. <span class='tag found'>Confirmed</span> <a href='records/1922_death_perry_martha-johnston.jpg' target='_blank' rel='noopener'>1922 death registration</a>",
+        "First married Emma Marie Whelan (c. 1863–1899) at Himsworth in 1883: children James Gordon, Anna Mary, William and Ellen Sophia (Ella, born 1897 or 1898, died 1928, who married Archie Sabens at Burlington, Vermont, in 1916). <a href='records/1916_marriage-groom_richmond-vt_archie-sabens-ella-johnston.jpg' target='_blank' rel='noopener'>Ella’s marriage</a> <a href='records/1883_marriage_himsworth_robert-johnston-emma-whelan.jpg' target='_blank' rel='noopener'>1883 marriage</a>",
         "Married Charlotte Effie Cary at Mooers, New York, on 13 September 1900."]},
   17: {name:"Charlotte Effie Cary", years:"1870–1959", status:"confirmed", facts:[
-        "Born in Milton, Vermont, according to her 1927 border card and her daughter Martha’s 1922 death registration. Her parents are not yet identified. <a href='records/1927_border-crossing_rouses-point_charlotte-and-james-johnston.jpg' target='_blank' rel='noopener'>Border card</a>",
+        "Born in Milton, Vermont, according to her 1927 border card and her daughter Martha’s 1922 death registration. <a href='records/1927_border-crossing_rouses-point_charlotte-and-james-johnston.jpg' target='_blank' rel='noopener'>Border card</a>",
+        "Very likely the “Lottie Cary”, 21, a teacher, living with her mother Sarah Cary in Mooers in the 1892 New York state census. Lottie is a usual nickname for Charlotte, and the age, Mooers and the Milton link all fit. Not yet proven: the 1900 marriage certificate should name her parents. <span class='tag likely'>Likely</span>",
+        "Through Sarah, Charlotte had Myers half-brothers and half-sisters (Charles, Joseph, James F., Emma and Martha) and a full brother Wilbert B. (born 1869) and probably Seth W. Cary.",
         "Bought Lot 26, Himsworth, in 1903 and Lot 8, Perry, in 1918, both in her own name. <a href='records/1959_gravestone_emsdale_charlotte-cary-johnston.png' target='_blank' rel='noopener'>Gravestone</a>"]},
+
+  /* ---- Cary line: Charlotte's father ---- */
+  34: {name:"Jonathan W. Cary", years:"c. 1820–27 – 1885?", status:"likely", facts:[
+        "Charlotte’s father, according to Chris’s research and the Lottie Cary match. The 1900 marriage certificate would prove it. <span class='tag likely'>Likely</span>",
+        "1870 US census, Milton, Vermont (29 June): 43, farmer, born New York, with Sarah, son Wilbert B. (1) and five Myers stepchildren. Charlotte is not yet born, which fits a birth later in 1870 in Milton.",
+        "Married Sarah 27 September 1868. She divorced him in Chittenden County on 18 October 1879, for “intolerable severity”, Vermont’s legal term for cruelty.",
+        "Married again at Colchester, Vermont, 13 October 1882, to Lilla Watling (surname hard to read). The card says it was his 4th marriage, gives his age as 62, his birthplace as Madrid, New York, and his parents as Joseph Cary and Lucretia Smith.",
+        "His age differs between records: about 1827 from the 1870 census, about 1820 from the 1882 card. Ancestry gives his death as 1885, not checked."]},
+  35: {name:"Sarah Boyce (Boice)", years:"c. 1830 – 1896", status:"likely", facts:[
+        "Charlotte’s mother, according to Chris’s research and the 1892 census, where Lottie lives with her. <span class='tag likely'>Likely</span>",
+        "First married John Frederick Myers, a millwright of Mooers (1860 census). Her son James Frederick Myers’s 1932 Vermont death record names his mother as Sarah Boyce, which confirms her maiden name. <span class='tag found'>Confirmed</span>",
+        "With Jonathan W. Cary in Milton in 1870. Divorced him in 1879, and back in Mooers by 1892, with Lottie, next door to her daughter Emma Myers.",
+        "Died 27 July 1896. Buried in Riverside Cemetery, Mooers, on the Myers stone with John F. Myers, maiden name given as Boice."]},
+  68: {name:"Joseph Cary", years:"1783 – c. 1848", status:"likely", facts:[
+        "Named as Jonathan’s father on the 1882 Colchester marriage card. <span class='tag found'>Confirmed</span> for Jonathan; the chain back to Charlotte is still likely, not proven.",
+        "A compiled Cary genealogy gives Joseph born 1783 at Gill, Massachusetts, son of Seth and Abigail, married to Lucretia Smith at Sudbury, Vermont, on 10 July 1804. Those are the same names as on Jonathan’s card.",
+        "Not the Joseph born 1769 to the same parents, who died young. Ancestry hints for a “Joseph D Cory 1769–1848” mix the two.",
+        "Lucretia was a widow at Potsdam, New York, by 1850, so Joseph probably died before then; about 1848 per Ancestry."]},
+  69: {name:"Lucretia Smith", years:"c. 1789 –", status:"likely", facts:[
+        "Named as Jonathan’s mother on the 1882 marriage card. Married Joseph Cary at Sudbury, Vermont, in 1804 (compiled Cary genealogy).",
+        "1850 US census, Potsdam, St. Lawrence County, New York: Lucretia Cary, 61, born Massachusetts, owning $2,000 in land, with Lucretia (25), Charlotte (21) and Joseph (16), all born New York. Potsdam borders Madrid, Jonathan’s birthplace."]},
+
+  /* Cary line from the compiled genealogy (secondary source) */
+  136: {name:"Seth Cary", years:"1743–1809", status:"book", facts:[
+        "Born 22 March 1743 at Deerfield, Massachusetts (baptised 21 May 1743); died 17 June 1809 at Brandon, Vermont. Married first, 24 November 1768 at Northfield, Abigail Holton.",
+        "Children recorded at Greenfield/Gill include Joseph (1769, died young), Elihu (1771), Seth (1773) and Joseph (1783).",
+        "From a compiled Cary genealogy. Ancestry’s “Seth B Cary 1747–1829” does not match and is not used."]},
+  137: {name:"Abigail Holton", years:"1744 – c. 1796", status:"book", facts:[
+        "Born 24 July 1744; died about 1796 at Gill. Daughter of William and Bethiah (Hall) Holton of Northfield. From the compiled Cary genealogy."]},
+  272: {name:"Richard Cary", years:"1716/17–1799", status:"book", facts:[
+        "Born 1716/17 at Leicester, Massachusetts; died 30 March 1799 at Deerfield. Married first Anna (surname not given), Seth’s mother, who died 1754–58; married second, 1759, Mary Frizzell. From the compiled Cary genealogy."]},
+  273: {name:"Anna", years:"d. 1754–58", status:"book", facts:[
+        "Richard Cary’s first wife and Seth’s mother. Maiden name not given in the compiled Cary genealogy."]},
+  274: {name:"William Holton", status:"book", facts:[
+        "Abigail’s father, of Northfield, Massachusetts, according to the compiled Cary genealogy."]},
+  275: {name:"Bethiah Hall", status:"book", facts:[
+        "Abigail’s mother, wife of William Holton, according to the compiled Cary genealogy."]},
+  544: {name:"Arthur Cary", years:"b. c. 1680", status:"book", facts:[
+        "Born about 1680 at Boxford, Massachusetts. Married Sarah Cox of Ipswich on 30 October 1702. An early settler of Leicester in 1714; at New Salem in 1762. From the compiled Cary genealogy."]},
+  545: {name:"Sarah Cox", status:"book", facts:[
+        "Of Ipswich, Massachusetts. Married Arthur Cary on 30 October 1702 (compiled Cary genealogy)."]},
+  1088: {name:"Arthur Cary", years:"d. before 1725", status:"book", facts:[
+        "A soldier in King Philip’s (Narragansett) War in 1675; of Boxford in 1677; died before 1725.",
+        "The compiled genealogy numbers him as the father of the Arthur born about 1680, but does not say “son of” in words, so that link rests on the compiler."]},
+
+  /* ---- Smith line: Lucretia's parents ---- */
+  138: {name:"Oliver Smith", status:"lead", facts:[
+        "Married “Widow Lydia Holton” on 11 January 1787 (typescript marriage list, likely the Gill or Greenfield area). Lucretia, born about 1789 in Massachusetts, fits as their daughter, but no record names her parents yet. A birth record for Lucretia or a probate naming her would settle it."]},
+  139: {name:"Lydia Shattuck", status:"lead", facts:[
+        "Of Petersham, Massachusetts. Lemuel Holton of Northfield entered his intention to marry her there on 30 May 1776 (Petersham town book, p. 97). Widowed, she married Oliver Smith in 1787.",
+        "Ancestry also suggests her as Lucretia’s mother. Lemuel Holton was probably a relative of Abigail Holton, Seth Cary’s wife, which would explain how Lucretia came to marry a Cary of Gill."]},
+
+  /* ---- Boyce line: Sarah's parents ---- */
+  70: {name:"Charles Boyce", years:"c. 1789–90 – 1882?", status:"likely", facts:[
+        "1850 US census, Mooers (9 October): Charles Boyce, 60, farmer, born England, with Mary (55), Mary (24, born England), Sarah (20, born Canada) and Susanna (18, born New York). Sarah is unmarried and the right age, but the 1850 census does not state relationships.",
+        "1860 US census, Mooers (5 October): Charles, 70, and Mary, 70, both born England, next door to George Boyce, 35, farmer, born England, likely a son.",
+        "Ancestry has Charles W Boyce, 1789–1882. A 1777 Ditcheat, Somerset, banns for Thomas Boyce and Elizabeth Hutton is not linked to him and is not used."]},
+  71: {name:"Mary Boyce", years:"c. 1788–95 – 1872?", status:"likely", facts:[
+        "Charles Boyce’s wife, born England, in the 1850 and 1860 Mooers censuses (her age is 55 in 1850 but 70 in 1860). Ancestry has Mary A (Boice), 1788–1872. Maiden name unknown."]},
+
   32: {name:"James G. Johnston", years:"Born Scotland", status:"confirmed", facts:[
         "Named as Robert’s father on the 1883 marriage. Born in Scotland, according to the 1891 and 1921 censuses.",
         "The G. may stand for Gordon, since Robert’s first son on record is James Gordon. <span class='tag guess'>Guess</span> <a href='#scotland'>Where in Scotland?</a>"]},
@@ -238,7 +379,8 @@ function label(n){
   const p = PEOPLE[n];
   if (!p) return {name:"Not yet identified", sub: (n%2 ? "Mother" : "Father") + " of " + Math.floor(n/2), cls:"empty"};
   if (p.living) return {name: ("Living " + (p.surname||"")).trim(), sub:"Name withheld", cls:"living"};
-  return {name:p.name, sub:p.years||"", cls: p.status === "confirmed" ? "known" : p.status === "tree" ? "tree" : "family"};
+  const cls = {confirmed:"known", likely:"likely", lead:"lead", tree:"tree", book:"book"}[p.status] || "family";
+  return {name:p.name, sub:p.years||"", cls};
 }
 
 const ped = document.getElementById("ped");
@@ -267,7 +409,8 @@ function render(r){
       b.dataset.n = n;
       b.style.gridColumn = k+1;
       b.style.gridRow = (i*span+1) + " / span " + span;
-      b.innerHTML = "<span class='pn'>" + n + "</span><span class='pname'>" + L.name + "</span><span class='psub'>" + L.sub + "</span>";
+      const more = (k === SHOWN-1 && hasMore(n)) ? "<span class='more'>More ancestors →</span>" : "";
+      b.innerHTML = "<span class='pn'>" + n + "</span><span class='pname'>" + L.name + "</span><span class='psub'>" + L.sub + "</span>" + more;
       b.addEventListener("click", ()=>select(n));
       ped.appendChild(b);
     }
@@ -304,7 +447,9 @@ function drawLines(){
 window.addEventListener("resize", drawLines);
 if (document.fonts) document.fonts.ready.then(drawLines);
 
-const STATUS = {confirmed:"<span class='tag found'>Confirmed</span>", family:"<span class='tag family'>Family account</span>", tree:"<span class='tag tree'>Online tree</span>", guess:"<span class='tag guess'>Guess</span>"};
+const STATUS = {confirmed:"<span class='tag found'>Confirmed</span>", likely:"<span class='tag likely'>Likely</span>", lead:"<span class='tag lead'>Lead</span>", family:"<span class='tag family'>Family account</span>", tree:"<span class='tag tree'>Online tree</span>", book:"<span class='tag book'>Compiled genealogy</span>", guess:"<span class='tag guess'>Guess</span>"};
+// Does anyone further back than place n appear in PEOPLE?
+function hasMore(n){ return Object.keys(PEOPLE).some(k=>{ let m=+k; while (m > n) m = Math.floor(m/2); return m === n && +k !== n; }); }
 function select(n){
   if (!ped.querySelector("[data-n='"+n+"']")) render(n < 64 ? 1 : n);
   ped.querySelectorAll(".pbox.sel").forEach(e=>e.classList.remove("sel"));
@@ -331,7 +476,8 @@ function select(n){
 function centre(){ wrap.scrollTop = (wrap.scrollHeight - wrap.clientHeight) / 2; wrap.scrollLeft = 0; }
 
 const filled = Object.keys(PEOPLE).filter(k=>+k < 64).length;
-document.getElementById("ped-count").textContent = filled + " of the 63 places in the first six generations are filled so far.";
+const beyond = Object.keys(PEOPLE).filter(k=>+k >= 64).length;
+document.getElementById("ped-count").textContent = filled + " of the 63 places in the first six generations are filled so far, plus " + beyond + " ancestors further back. Boxes marked “More ancestors” lead to them.";
 render(1);
 select(32);
 centre();
@@ -350,6 +496,7 @@ centre();
       <tr><td><a href="records/1891_census_himsworth_robert-emma-johnston.jpg" target="_blank" rel="noopener">1891 census, Himsworth</a> <span class="tag found">Confirmed</span></td><td>Robert (“Johnson, Robert S.”, 34) born United States; father and mother both born Scotland.</td><td>Robert’s own middle initial, S. His first known son, an infant, is named James Gordon.</td></tr>
       <tr><td><a href="records/1921_census_perry_robert-charlotte-johnston.jpg" target="_blank" rel="noopener">1921 census, Perry</a> <span class="tag found">Confirmed</span></td><td>Robert, 65, born USA; father and mother born Scotland; origin Scotch; naturalized.</td><td>Year of immigration written as 1870, though the figure is cramped and could be read as 1880. Worth a second look.</td></tr>
       <tr><td><a href="records/1922_death_perry_martha-johnston.jpg" rel="noopener" target="_blank">1922 death of Martha, Perry</a> <span class="tag found">Confirmed</span></td><td>Not named. Robert, the informant, gives his own birthplace as <b>Mooers, N.Y.</b></td><td>The first record to name a town for Robert. It means James and Ellen were most likely in Mooers, Clinton County, New York, around 1856–57, which makes Clinton County the place to look for them.</td></tr>
+      <tr><td><a href="records/1916_marriage-declaration_richmond-vt_sabens-johnston.jpg" rel="noopener" target="_blank">1916 marriage of Ella, Richmond, Vt.</a> <span class="tag found">Confirmed</span></td><td>Not named. Ella’s father Robert born <b>New York</b>; her mother Emma Whalen born Canada.</td><td>A second, independent record putting Robert’s birth in New York State.</td></tr>
       <tr><td>1900 marriage, Mooers, New York, certificate 16763 <span class="tag open">Not yet seen</span></td><td>Index only so far.</td><td>New York marriage certificates of this period usually ask for both parents’ names and the groom’s birthplace. This is the best chance of Ellen’s maiden name.</td></tr>
     </tbody>
   </table>
@@ -395,7 +542,7 @@ centre();
 
 <section id="key">
   <h2>How to read this page</h2>
-  <p>In the chart, a solid green edge marks someone identified from records, a blue edge someone known only from family information, and a dashed box a place not yet filled. Facts marked <span class="tag found">Confirmed</span> come from an original record, linked beside them. <span class="tag family">Family account</span> means a recollection passed down in the family. <span class="tag tree">Online tree</span> means a compiled tree such as FamilySearch that has not been checked against originals. <span class="tag guess">Guess</span> marks reasoning to test, and should never be copied into a tree as a fact.</p>
+  <p>In the chart, a solid green edge marks someone proven from records, a teal edge someone likely but not yet proven, a dashed gold box a lead, a blue edge someone known only from family information, a purple edge someone from an online tree or compiled genealogy, and a dashed grey box a place not yet filled. Facts marked <span class="tag found">Confirmed</span> come from an original record, linked beside them. <span class="tag family">Family account</span> means a recollection passed down in the family. <span class="tag likely">Likely</span> means the evidence is strong but no record yet states the link outright, so a person shown as likely, and everyone behind them, could still change. <span class="tag lead">Lead</span> is a candidate worth testing, nothing more. <span class="tag tree">Online tree</span> means a compiled tree such as FamilySearch or Ancestry that has not been checked against originals. <span class="tag book">Compiled genealogy</span> means a published or typescript family history: useful, but secondary, and worth checking against original records. <span class="tag guess">Guess</span> marks reasoning to test, and should never be copied into a tree as a fact.</p>
   <p class="muted">When a new record answers a question here, update the tree, then add a dated entry to the <a href="research.html#log">research log</a>.</p>
 </section>
 
